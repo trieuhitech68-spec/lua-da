@@ -8,6 +8,8 @@ await p.goto('file://'+HTML);await p.waitForTimeout(5000);
 const click=async t=>{await p.evaluate(t=>{const b=[...document.querySelectorAll('button')].filter(b=>b.offsetParent).find(b=>b.innerText.includes(t));b&&b.click()},t);await p.waitForTimeout(1500)};
 await click('Tạo nhân vật mới');await click('Bắt đầu');await p.waitForFunction(()=>typeof G==='object'&&G.on&&P.model,null,{timeout:300000});await p.waitForTimeout(2500);
 await p.evaluate(()=>{const n=()=>{};const fix=()=>{try{G.R.render=n;if(K3.fx)K3.fx.render=n;}catch(e){}};fix();setInterval(fix,50);});
+/* dân làng ngủ theo giờ thật Việt Nam: giữ giờ trong game ở 10 giờ sáng để bài thử chạy lúc nào cũng như nhau */
+await p.evaluate(()=>{try{WC.off+=((10-wcHour()+24)%24)*3600000;}catch(e){}});
 const bad=[];const o={};
 o.setup=await p.evaluate(()=>{const hb={x:P.x,z:P.z};const mk=(k,x,z)=>{const d=pieceDef(k);const b={id:S.bseq++,k,x,y:groundY(x,z),z,r:0};S.builds.push(b);structAdd(b,true);if(d.store)S.store[b.id]=Array(d.store).fill(null);if(d.fuel)S.fuel[b.id]=0;return b;};
   mk('campfire',hb.x+60,hb.z);const ch=mk('chest',hb.x+60,hb.z+60);S.store[ch.id][0]={id:'stick',n:30};S.store[ch.id][1]={id:'stone',n:30};S.store[ch.id][2]={id:'meatCooked',n:30};
@@ -54,7 +56,7 @@ for(const [h,n] of Object.entries(o.st.houses))if(n>(h==='qh_gac'||h==='qh_kho'?
 if(o.st.cn<5)bad.push('nhà chính chưa cấp 5');if(['soldier','gate','guard'].includes(o.st.capJob))bad.push('tù binh bị đưa vào lính');
 if(!(Math.abs(o.st.c1/o.st.c0-1.3)<0.01))bad.push('thưởng ruộng sai '+o.st.c1+'/'+o.st.c0);if(!(Math.abs(o.st.sw[0]/o.st.sw[1]-1.3)<0.01))bad.push('thưởng nhà cửa sai '+o.st.sw);if(!(Math.abs(o.st.dmg[1]/o.st.dmg[0]-1.25)<0.01))bad.push('thưởng quân sai '+o.st.dmg);
 // 4. lưu - mở lại
-await p.evaluate(()=>save());await p.waitForTimeout(1500);await p.reload();await p.waitForTimeout(5000);await click('Chơi tiếp');await p.waitForFunction(()=>typeof G==='object'&&G.on&&P.model,null,{timeout:300000});await p.waitForTimeout(2000);
+await p.evaluate(()=>save());await p.waitForTimeout(1500);await p.reload({timeout:180000,waitUntil:'domcontentloaded'});await p.waitForTimeout(5000);await click('Chơi tiếp');await p.waitForFunction(()=>typeof G==='object'&&G.on&&P.model,null,{timeout:300000});await p.waitForTimeout(2000);
 o.after=await p.evaluate(()=>({lv:PHX_R.map(R=>phxLv(R)),who:PHX_R.map(R=>(phxWho(R.id)||{}).n),log:S.pt.log.length}));if(o.after.lv.join()!=='5,5,5,5,5,5'||o.after.who.includes(undefined))bad.push('mở lại mất dữ liệu: '+JSON.stringify(o.after));
 await p.evaluate(()=>uiOpen('dan',{}));await p.waitForTimeout(800);const ov=await p.evaluate(()=>document.querySelector('#panel').scrollWidth-document.querySelector('#panel').clientWidth);if(ov>2)bad.push('bảng tràn ngang sau khi mở lại '+ov);
 if(SHOT)await p.screenshot({path:SHOT+'/phu-trach-2.png'});

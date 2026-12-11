@@ -1,5 +1,5 @@
 /* ===================== BẢN ĐỒ KHO BÁU =====================
-   Mảnh da vẽ dấu chỗ người xưa chôn đồ. Có được khi: lần đầu từ già làng (sáng ngày thứ 2), đổi đồ với làng (12%), săn, đánh cá, gặt (3–4%),
+   Mảnh da vẽ dấu chỗ người xưa chôn đồ. Có được khi: lần đầu từ già làng (từ ngày thứ 2, lúc đang thức, giờ nào cũng được), đổi đồ với làng (12%), săn, đánh cá, gặt (3–4%),
    hạ thú dữ / kẻ địch (25%), nhặt nhạnh (0,3%). Tối đa 1 mảnh mỗi ngày, giữ cùng lúc tối đa KB_MAX mảnh.
    Mỗi mảnh khoanh một vùng bán kính KB_R quanh chỗ chôn thật (tâm vẽ lệch); la bàn (S.mark) chỉ tới tâm vùng khi bấm Dẫn đường.
    Tới nơi bấm Đào (cần gậy đào, cuốc hoặc cuốc chim): trúng trong KB_HIT thì đào được đồ theo cấp mảnh; trượt thì nói nóng/lạnh và hướng.
@@ -34,7 +34,7 @@ function kbDig(id){const A=kbS(),m=A.m.find(x=>x.id===+id&&!x.dug);if(!m)return;
   const txt=Object.keys(got).map(k=>`${got[k]} ${ITEMS[k].n}${qs.includes(k)?' ★':''}`).join(', ');uiToast(`💰 Đào trúng kho báu! Được: ${txt||'vài mảnh gốm vỡ'}.`,'gold');uiHotbar();kbChip();save();uiOpenRefresh&&uiOpenRefresh();kbCard(true);}
 /* nguồn có mảnh bản đồ */
 {const _c=cnt;cnt=function(k,id,n){const r=_c.apply(this,arguments);try{if(S&&G.on){const p=k==='cnt'?KB_SRC[id]:k==='get'?0.003:0;if(p&&Math.random()<p)kbGive(k==='cnt'?({trade:'Người làng tặng',hunt:'Trong hang thú có',fish:'Lưới vớt lên',harvest:'Dưới gốc lúa có',foe:'Kẻ địch đánh rơi',cavebear:'Trong hang gấu có',raid:'Cướp được'}[id]||''):'Bạn nhặt được',false);}}catch(e){}return r;};}
-setInterval(()=>{try{if(!G.on||!S||G.sleeping)return;const A=kbS();if(!A.first&&(S.day|0)>=2&&S.hour>=7&&S.hour<18){A.first=1;kbGive('Già làng trao cho bạn',true);}
+setInterval(()=>{try{if(!G.on||!S||G.sleeping)return;const A=kbS();if(!A.first&&(S.day|0)>=2){A.first=1;kbGive('Già làng trao cho bạn',true);}
   if(A.follow){const m=A.m.find(x=>x.id===A.follow&&!x.dug);if(m){const l=kbLocal(m.cx,m.cz);S.mark={x:Math.round(l.x),z:Math.round(l.z)};}else A.follow=0;}
   kbChip();}catch(e){}},3000);
 /* nút 📜 dưới bản đồ nhỏ + thẻ danh sách */
