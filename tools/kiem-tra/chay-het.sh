@@ -142,4 +142,8 @@ echo "51. Ngăn lưu chính bị trình duyệt xoá mà bản ghi nền còn: b
 OUT=$(timeout 500 node luu-nen.js 2>&1); echo "$OUT" | grep -q "^LN-DAT" && ok "khôi phục từ bản ghi nền" || bad "bản ghi nền: $(echo "$OUT" | tail -2 | tr '\n' ' ' | cut -c1-500)"
 echo "52. Qua tỉnh trên đại lục: vòng tường đè ranh giới, ruộng và thuyền sát ranh giới, bản lưu cũ; không dời chỗ, tường vẫn chặn, không mất gì, không tải lại trang; dữ liệu luồng phụ giống hệt tự tính"
 OUT=$(MAXBLOCK=600 timeout 600 node qua-tinh.js 2>&1); echo "$OUT" | grep -q "^QT-DAT" && ok "qua tỉnh liền mạch: $(echo "$OUT" | grep -o 'đứng hình dài nhất [0-9]* ms')" || bad "qua tỉnh: $(echo "$OUT" | tail -1 | cut -c1-700)"
+echo "53. Đại lục liền một khối: qua ranh giới không hiện biển chuyển tỉnh, không tên tỉnh ở bảng nhân vật và bản đồ, làng vùng bên giữ tên khi sang, cắm cờ được chỗ xa"
+OUT=$(timeout 600 node dai-luc-lien.js 2>&1); echo "$OUT" | grep -q "^DLL-DAT" && ok "đại lục liền một khối" || bad "đại lục liền: $(echo "$OUT" | tail -1 | cut -c1-600)"
+echo "54. Người phụ trách: giao qua bảng Dân làng, ba mảng ruộng - nhà cửa - quân tự cắm mốc, đưa người vào việc, lên cấp 5 không cắm trùng, thưởng đúng, lưu - mở lại; chạy thật thợ xây dựng xong"
+OUT=$(timeout 1200 node phu-trach.js 2>&1); echo "$OUT" | grep -q "^PT-DAT" && ok "người phụ trách: $(echo "$OUT" | grep -o 'ba mảng.*')" || bad "người phụ trách: $(echo "$OUT" | tail -1 | cut -c1-700)"
 echo; [ $FAIL = 0 ] && echo "TẤT CẢ ĐẠT" || echo "CÓ BƯỚC HỎNG: sửa xong mới đẩy lên"; exit $FAIL

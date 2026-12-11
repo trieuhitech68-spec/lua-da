@@ -2,7 +2,7 @@
 <html lang="vi"><head><meta charset="utf-8"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2a1608">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Lửa Đá">
-<link rel="apple-touch-icon" href="/icons/icon-180.png"><link rel="icon" type="image/png" href="/icons/icon-192.png"><meta name="ld-ver" content="20261128020300">
+<link rel="apple-touch-icon" href="/icons/icon-180.png"><link rel="icon" type="image/png" href="/icons/icon-192.png"><meta name="ld-ver" content="20261211033134">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#160f0a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Lửa Đá: Từ Hai Bàn Tay Trắng</title>
@@ -18464,23 +18464,23 @@ function mpSeeDot(uid){try{if(typeof ADM==='object'&&ADM.admin===true)return tru
 /* đầu bảng Gần đây: mình đang ở máy chủ nào, tỉnh nào, máy chủ có bao nhiêu người đang chơi và họ ở những tỉnh nào.
    Ai cũng thấy SỐ NGƯỜI theo tỉnh (để biết đường tìm nhau); tên từng người ở tỉnh xa chỉ quản trị viên và đồng minh thấy. */
 function mpProvOf(k){try{if(typeof k!=='string'||k.length!==3||typeof dlProvName!=='function')return k||'?';const A=dlA();return dlProvName((parseInt(k[1],36)-18)*A,(parseInt(k[2],36)-18)*A);}catch(e){return k||'?';}}
-function mpWhereHtml(near){try{const all=MP.roomAll||[],dl=!!(S&&S.dl);let h='<p class="small">🌐 <b>'+esc(mpSrvName(S.srv))+'</b>'+(dl?' · bạn ở tỉnh <b>'+esc(mpProvOf(S.land))+'</b>':'')+' · '+all.length+' người khác đang chơi trên máy chủ này'+(all.length?', '+near+' người ở gần bạn':'')+'.</p>';
+function mpWhereHtml(near){try{const all=MP.roomAll||[],dl=!!(S&&S.dl);let h='<p class="small">🌐 <b>'+esc(mpSrvName(S.srv))+'</b>'+(dl?' · bạn ở khu <b>'+esc(mpProvOf(S.land))+'</b>':'')+' · '+all.length+' người khác đang chơi trên máy chủ này'+(all.length?', '+near+' người ở gần bạn':'')+'.</p>';
     if(dl&&all.length){const by={};for(const p of all){const k=p.pv||'?';(by[k]=by[k]||[]).push(p.uid);}const ks=Object.keys(by).sort((a,b)=>by[b].length-by[a].length).slice(0,12);
-      h+='<p class="small muted">Đang có người ở: '+ks.map(k=>{const who=by[k].filter(u=>mpSeeDot(u)).slice(0,4).map(u=>'<span data-nm="'+esc(u)+'"></span>').join(', ');return '<b>'+(k==='?'?'chưa rõ tỉnh':'tỉnh '+esc(mpProvOf(k)))+'</b> ('+by[k].length+(who?': '+who:'')+')'+(k===S.land?' ← tỉnh của bạn':'');}).join(' · ')+'. Mở bản đồ đại lục để xem tỉnh đó nằm ở đâu.</p>';}
+      h+='<p class="small muted">Đang có người ở: '+ks.map(k=>{const who=by[k].filter(u=>mpSeeDot(u)).slice(0,4).map(u=>'<span data-nm="'+esc(u)+'"></span>').join(', ');return '<b>'+(k==='?'?'chưa rõ khu':'khu '+esc(mpProvOf(k)))+'</b> ('+by[k].length+(who?': '+who:'')+')'+(k===S.land?' ← khu của bạn':'');}).join(' · ')+'. Mở bản đồ đại lục để xem khu đó nằm ở đâu.</p>';}
     if(dl&&typeof dlTravel==='function'){/* DU HÀNH: tới tỉnh đông người để gặp nhau, hoặc về tỉnh nhà. Nhà cửa, dân làng, vật nuôi ở lại chỗ cũ; thú đang cưỡi và chiến thú đi theo. */const cnt={};for(const u in MP.players||{}){if(u===MP.uid)continue;const p=MP.players[u];if(!(p.lastSeen>mpNow()-30*86400000))continue;const k=p.hp||Object.keys(p.fl||{}).find(q=>/^q/.test(q));if(k)cnt[k]=(cnt[k]||0)+1;}for(const p of all)if(p.pv)cnt[p.pv]=Math.max(cnt[p.pv]||0,all.filter(q=>q.pv===p.pv).length);
       const home=S.dlHome||(MP.me&&MP.me.hp)||null,top=Object.keys(cnt).filter(k=>k!==S.land&&k.length===3).sort((a,b)=>cnt[b]-cnt[a]).slice(0,3),left=mpTravelWait();let b='';
-      for(const k of top)b+='<button class="btn sm" data-a="mptravel" data-k="'+esc(k)+'">🧭 Tới tỉnh '+esc(mpProvOf(k))+' · '+cnt[k]+' người</button>';if(home&&home!==S.land&&home.length===3)b+='<button class="btn sm ghost" data-a="mptravel" data-k="'+esc(home)+'">🏠 Về tỉnh nhà '+esc(mpProvOf(home))+'</button>';
-      if(b)h+='<div class="row" style="flex-wrap:wrap;gap:6px;margin:6px 0">'+b+'</div><p class="hint">'+(left>0?'Du hành lần nữa sau '+Math.ceil(left/60000)+' phút. ':'')+'Du hành đưa bạn tới thẳng tỉnh đó (10 phút một lần). Nhà cửa, dân làng, vật nuôi ở lại chỗ cũ; thú đang cưỡi và chiến thú đi theo.</p>';}
+      for(const k of top)b+='<button class="btn sm" data-a="mptravel" data-k="'+esc(k)+'">🧭 Tới khu '+esc(mpProvOf(k))+' · '+cnt[k]+' người</button>';if(home&&home!==S.land&&home.length===3)b+='<button class="btn sm ghost" data-a="mptravel" data-k="'+esc(home)+'">🏠 Về khu nhà '+esc(mpProvOf(home))+'</button>';
+      if(b)h+='<div class="row" style="flex-wrap:wrap;gap:6px;margin:6px 0">'+b+'</div><p class="hint">'+(left>0?'Du hành lần nữa sau '+Math.ceil(left/60000)+' phút. ':'')+'Du hành đưa bạn tới thẳng khu đó (10 phút một lần). Nhà cửa, dân làng, vật nuôi ở lại chỗ cũ; thú đang cưỡi và chiến thú đi theo.</p>';}
     return h;}catch(e){return '';}}
 const MP_TRAVEL_CD=600000;
 function mpTravelWait(){const t=(S&&S.dlTrv)||0;return typeof mkAdmin==='function'&&mkAdmin()?0:Math.max(0,t+MP_TRAVEL_CD-Date.now());}
 function mpTravel(k){if(!S||!S.dl||typeof dlTravel!=='function'||!/^q[a-z0-9]{2}$/.test(k||'')||k===S.land)return false;const w=mpTravelWait();if(w>0){uiToast('Vừa du hành xong. Đi tiếp được sau '+Math.ceil(w/60000)+' phút.','');return false;}
   if(G.work||G.sleeping||G.swim||G.build||G.dying){uiToast('Đang bận, chưa du hành được.','');return false;}try{if((G.foes||[]).some(f=>f.alive&&Math.hypot(f.x-P.x,f.z-P.z)<400)||(G.animals||[]).some(a=>a.alive&&a.angry&&Math.hypot(a.x-P.x,a.z-P.z)<300)){uiToast('Đang có kẻ địch hoặc thú dữ ở gần, chưa du hành được.','bad');return false;}}catch(e){}
-  try{uiClose();}catch(e){}if(!dlTravel(k)){uiToast('Chưa tới được tỉnh đó.','bad');return false;}S.dlTrv=Date.now();return true;}
+  try{uiClose();}catch(e){}if(!dlTravel(k)){uiToast('Chưa tới được khu đó.','bad');return false;}S.dlTrv=Date.now();return true;}
 document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-a="mptravel"]');if(!b||!S)return;e.stopImmediatePropagation();mpTravel(b.dataset.k);},true);
 function mpNearHtml(){if(G.mpGiftTo)return mpGiftHtml();const L=[...MP.rp.values()].filter(r=>r.ok).map(r=>({r,d:Math.hypot(r.x-P.x,r.z-P.z)})).sort((a,b)=>a.d-b.d).slice(0,30);
   if(!MP.room)return '<p class="small muted">Chưa kết nối kênh trực tiếp nên chưa thấy ai đang chơi.</p>';
-  const head=mpWhereHtml(L.length);if(!L.length)return head+'<p class="small">Chưa có ai ở gần bạn (cùng tỉnh hoặc tỉnh kề bên).</p>';
+  const head=mpWhereHtml(L.length);if(!L.length)return head+'<p class="small">Chưa có ai ở gần bạn (cùng khu hoặc khu kề bên).</p>';
   return head+L.map(({r,d})=>{const c=MP.clans[mpClanOf(r.uid)];return `<div class="mp-m"><i style="background:${c?c.color:'#888'}"></i><b data-nm="${esc(r.uid||'')}"></b><small class="muted"> ${c?c.emblem+' · ':''}${Math.round(d/20)} m</small>${d<140&&r.uid?`<button class="btn sm" data-a="mpgift" data-p="${esc(r.peer)}">Tặng đồ</button>`:''}</div>`;}).join('')+'<p class="hint">Lại gần ai đó (dưới 7 m) để tặng đồ. Họ phải bấm Nhận thì đồ mới chuyển đi.</p>';}
 function mpGiftHtml(){const r=MP.rp.get(G.mpGiftTo);if(!r)return '<p class="small">Người đó đã đi xa.</p><button class="btn sm ghost" data-a="mpgift" data-p="">Quay lại</button>';
   const sel=G.mpGs!=null?S.inv[G.mpGs]:null;const slots=S.inv.map((s,i)=>`<button class="sl${G.mpGs===i?' on':''}" data-a="mpgs" data-i="${i}">${s?icon(s.id)+(s.n>1?`<em>${s.n}</em>`:''):''}</button>`).join('');
@@ -22677,7 +22677,7 @@ if(typeof window!=='undefined'&&typeof baseH==='function'){
   /* tên tỉnh cho người đọc: cột chữ cái (tây → đông), hàng số (bắc → nam); tỉnh giữa đại lục là J10 */
   function dlProvName(ox,oz){const A=DL.TS*6;return String.fromCharCode(74+Math.round(ox/A))+(Math.round(oz/A)+10);}
   {const _wc=worldCfg;worldCfg=function(v){DL.bgN=(DL.bgN|0)+1;DL.on=!!(typeof S==='object'&&S&&S.dl);if(!DL.on)return _wc.apply(this,arguments);const r=_wc.call(this,3);DL.HS=HSTEP;DL.TN=48;DL.TS=DL.HS*DL.TN;dlInit(S.seed0||S.seed);DL.ox=S.dl.ox;DL.oz=S.dl.oz;
-      /* tỉnh đang đứng là "vùng đất hiện tại": bảng trạng thái, bản đồ, lãnh thổ ghi tên tỉnh thay cho "Đất Trung Tâm" */try{if(typeof LANDS!=='undefined'&&S.land&&/^q/.test(S.land)){const nm='Tỉnh '+dlProvName(DL.ox,DL.oz);let L=LANDS.find(x=>x.id===S.land);if(!L){L={id:S.land,lv:0,need:1,home:1,prov:1};LANDS.push(L);}L.n=nm;L.ic='🌏';L.d='Một tỉnh của đại lục. Đi sang địa phận tỉnh bên là game nạp tỉnh đó, không cần cổng.';}}catch(e){}return r;};}
+      /* tỉnh đang đứng là "vùng đất hiện tại": bảng trạng thái, bản đồ, lãnh thổ ghi tên tỉnh thay cho "Đất Trung Tâm" */try{if(typeof LANDS!=='undefined'&&S.land&&/^q/.test(S.land)){const nm='Đại lục';let L=LANDS.find(x=>x.id===S.land);if(!L){L={id:S.land,lv:0,need:1,home:1,prov:1};LANDS.push(L);}L.n=nm;L.ic='🌏';L.d='Đại lục liền một khối: cứ đi là tới, không có ranh giới, không cổng.';}}catch(e){}return r;};}
   {const _bh=baseH;baseH=function(x,z){return DL.on?dlBase(x+DL.ox,z+DL.oz):_bh(x,z);};}
   {const _rp=riversPlan;riversPlan=function(seed){if(!DL.on)return _rp.apply(this,arguments);RIV=[];RBK=null;WFALLS=[];SPAWN=dlSpawnOf(DL.ox,DL.oz);
       /* SUỐI NÚI: từ vài điểm cao nhất của tỉnh, cho nước chảy theo chiều dốc nhất xuống tới sông hồ, biển. Lòng suối được khoét bằng bộ sông sẵn có của game;
@@ -22694,6 +22694,7 @@ if(typeof window!=='undefined'&&typeof baseH==='function'){
         if(RIV.length){RBK=new Map();const C=400;RIV.forEach((r,ri)=>{for(let k=0;k<r.pts.length-1;k++){const [ax,az]=r.pts[k],[bx,bz]=r.pts[k+1],m=200;for(let i=Math.floor((Math.min(ax,bx)-m)/C);i<=Math.floor((Math.max(ax,bx)+m)/C);i++)for(let j=Math.floor((Math.min(az,bz)-m)/C);j<=Math.floor((Math.max(az,bz)+m)/C);j++){const key=i+','+j;if(!RBK.has(key))RBK.set(key,[]);RBK.get(key).push(ri,k);}}});}}catch(e){console.warn('suối núi',e);RIV=[];RBK=null;}};}
   /* các vùng có tên của một vùng nạp, đặt theo địa hình thật quanh điểm neo: làng lái buôn và trại cướp trên đất bằng khô ráo, hồ ở chỗ có nước, núi ở chỗ cao, rừng, đồng cỏ */
   /* tâm khởi đầu của MỘT tỉnh bất kỳ (toạ độ riêng của tỉnh đó), chỉ tính từ địa hình đại lục → tỉnh nào hỏi cũng ra cùng kết quả */
+  function dlVilName(sd){const A=['Ven','Đầu','Cuối','Bên','Trong','Ngoài','Giữa','Trên'],B=['Suối','Đồi','Bãi','Bến','Rừng','Gò','Khe','Đá','Dâu','Tre','Mây','Lau','Sậy','Cọ','Vối','Nứa'],h1=dlHash(sd|0,7,11),h2=dlHash(sd|0,13,17),a=A[Math.floor(h1*A.length)%A.length],b=B[Math.floor(h2*B.length)%B.length];return 'Làng '+(h1<0.45?b+' '+['Sông','Mây','Hồng','Vàng','Xanh','Lớn','Thượng','Hạ'][Math.floor(h2*977)%8]:a+' '+b);}
   function dlSpawnOf(ox,oz){for(let r=0;r<2600;r+=120)for(let i=0;i<12;i++){const a=i/12*6.283+r,x=Math.cos(a)*r,z=Math.sin(a)*r,h=dlBase(x+ox,z+oz);if(h>6&&h<70&&Math.abs(dlBase(x+60+ox,z+oz)-h)<10&&Math.abs(dlBase(x+ox,z+60+oz)-h)<10)return [x,z];}return [0,0];}
   /* chỗ bằng, khô quanh (tx,tz) của tỉnh nằm lệch (dx,dz) so với tỉnh đang đứng; chỉ tìm trong địa phận tỉnh đó (|x|,|z| ≤ lim) */
   function dlFlatAt(tx,tz,rad,dx,dz,lim){let best=null;const H=(x,z)=>hAt(x+dx,z+dz),Wd=(x,z)=>wdAt(x+dx,z+dz);for(let r=0;r<=rad;r+=110){const n=r?Math.max(6,Math.round(r/70)):1;for(let i=0;i<n;i++){const a=i/n*6.283+r*0.13,x=tx+Math.cos(a)*r,z=tz+Math.sin(a)*r;if(Math.abs(x)>lim||Math.abs(z)>lim)continue;const h=H(x,z);if(h<6||h>140||Wd(x,z)>0||slopeAt(x+dx,z+dz)>0.22)continue;let ok=true;for(let k=0;k<8;k++){const bx=x+Math.cos(k*0.785)*150,bz=z+Math.sin(k*0.785)*150;if(Wd(bx,bz)>0||Math.abs(H(bx,bz)-h)>30){ok=false;break;}}if(ok)return [x,z];if(!best)best=[x,z];}}return best;}
@@ -22704,14 +22705,14 @@ if(typeof window!=='undefined'&&typeof baseH==='function'){
   {const _rb=regionsBuild;regionsBuild=function(){if(!DL.on)return _rb.apply(this,arguments);const R=[{id:'start',n:'Bến Khởi Đầu',d:'Nơi bạn dừng chân trên đại lục.',ic:'🔥',x:SPAWN[0],z:SPAWN[1],r:260}];
       try{const sd=(S.seed|0),a0=dlHash(sd,1,3)*6.283,far=(p,d)=>p&&R.every(g=>Math.hypot(g.x-p[0],g.z-p[1])>d);
         const add=(id,n,d,ic,p,r)=>{if(p)R.push({id,n,d,ic,x:p[0],z:p[1],r});};
-        const v=dlVillageOf(SPAWN,sd,0,0);if(far(v,900))add('village','Làng Ven Sông','Làng của người bản địa: đổi hàng, nghe chuyện, học nghề.','🛖',v,230);
+        const v=dlVillageOf(SPAWN,sd,0,0);if(far(v,900))add('village',dlVilName(sd),'Làng của người bản địa: đổi hàng, nghe chuyện, học nghề.','🛖',v,230);
         const cl2=q=>Math.max(-2600,Math.min(2600,q)),c=dlFlatAt(cl2(SPAWN[0]+Math.cos(a0+2.6)*3000),cl2(SPAWN[1]+Math.sin(a0+2.6)*3000),1700,0,0,2800);if(far(c,1100))add('camp','Trại Cướp','Bọn cướp đóng trại ở đây. Có vũ khí, có người hãy tới.','⚔️',c,260);
         const lk=dlFind((x,z)=>hAt(x,z)<-3&&hAt(x+200,z)<0&&hAt(x,z+200)<0,500,5200);if(far(lk,600))add('lake','Vùng Nước Lớn','Sông hồ rộng: cá, đất sét, lau sậy.','🌊',lk,420);
         const mt=dlFind((x,z)=>hAt(x,z)>300,700,5600);if(far(mt,700))add('range','Dãy Núi Đá','Núi cao vách dựng: đá, đá lửa, quặng. Lạnh, dốc.','⛰️',mt,700);
         const fr=dlFind((x,z)=>{const b=biome(x,z);return b==='forest'||b==='jungle';},600,4200);if(far(fr,700))add('forest','Rừng Già','Rừng rậm: gỗ tốt, thú săn, mật ong.','🌲',fr,520);
         const md=dlFind((x,z)=>biome(x,z)==='meadow'&&slopeAt(x,z)<0.15,900,4200);if(far(md,700))add('savanna','Đồng Cỏ Lớn','Đồng cỏ thoáng: thú ăn cỏ từng đàn, dễ dựng làng.','🌾',md,520);
         /* LÀNG CỦA 8 TỈNH KỀ: tính bằng đúng công thức trên trong hệ toạ độ của tỉnh đó; làng nào lọt vào vùng nạp thì ghi lên bản đồ và dựng nhà sàn (chưa có người, sang tới nơi mới gặp) */
-        DL.nbv=[];try{const nb=dlNb().key,Hh=WSIZE/2-400;for(const k in nb){const e=nb[k],ox=DL.ox+e.dx,oz=DL.oz+e.dz;if(dlBase(ox,oz)<-20&&dlBase(ox+1500,oz)<-20&&dlBase(ox,oz+1500)<-20)continue;const sp=dlSpawnOf(ox,oz),vv=dlVillageOf(sp,e.seed,e.dx,e.dz);if(!vv)continue;const x=vv[0]+e.dx,z=vv[1]+e.dz;if(Math.abs(x)>Hh||Math.abs(z)>Hh)continue;DL.nbv.push({k,x,z});R.push({id:'nbvil_'+k,n:'Làng tỉnh '+dlProvName(ox,oz),d:'Làng của tỉnh bên. Sang tới nơi mới gặp được người làng.',ic:'🛖',x,z,r:200});/* trại cướp của tỉnh đó: chỉ đánh dấu trên bản đồ để biết đường tránh hoặc tìm tới */try{const a0n=dlHash(e.seed|0,1,3)*6.283,cl3=q=>Math.max(-2600,Math.min(2600,q)),cc=dlFlatAt(cl3(sp[0]+Math.cos(a0n+2.6)*3000),cl3(sp[1]+Math.sin(a0n+2.6)*3000),1700,e.dx,e.dz,2800);if(cc&&Math.hypot(cc[0]-sp[0],cc[1]-sp[1])>1100&&Math.hypot(cc[0]-vv[0],cc[1]-vv[1])>1100){const cx=cc[0]+e.dx,cz=cc[1]+e.dz;if(Math.abs(cx)<=Hh&&Math.abs(cz)<=Hh)R.push({id:'nbcamp_'+k,n:'Trại cướp tỉnh '+dlProvName(ox,oz),d:'Trại cướp của tỉnh bên: sang tới nơi mới thấy bọn chúng.',ic:'⚔️',x:cx,z:cz,r:200});}}catch(e2){}}}catch(e){console.warn('làng tỉnh bên',e);}
+        DL.nbv=[];try{const nb=dlNb().key,Hh=WSIZE/2-400;for(const k in nb){const e=nb[k],ox=DL.ox+e.dx,oz=DL.oz+e.dz;if(dlBase(ox,oz)<-20&&dlBase(ox+1500,oz)<-20&&dlBase(ox,oz+1500)<-20)continue;const sp=dlSpawnOf(ox,oz),vv=dlVillageOf(sp,e.seed,e.dx,e.dz);if(!vv)continue;const x=vv[0]+e.dx,z=vv[1]+e.dz;if(Math.abs(x)>Hh||Math.abs(z)>Hh)continue;DL.nbv.push({k,x,z});R.push({id:'nbvil_'+k,n:dlVilName(e.seed),d:'Làng của người bản địa ở vùng bên. Tới nơi là gặp người làng.',ic:'🛖',x,z,r:200});/* trại cướp của tỉnh đó: chỉ đánh dấu trên bản đồ để biết đường tránh hoặc tìm tới */try{const a0n=dlHash(e.seed|0,1,3)*6.283,cl3=q=>Math.max(-2600,Math.min(2600,q)),cc=dlFlatAt(cl3(sp[0]+Math.cos(a0n+2.6)*3000),cl3(sp[1]+Math.sin(a0n+2.6)*3000),1700,e.dx,e.dz,2800);if(cc&&Math.hypot(cc[0]-sp[0],cc[1]-sp[1])>1100&&Math.hypot(cc[0]-vv[0],cc[1]-vv[1])>1100){const cx=cc[0]+e.dx,cz=cc[1]+e.dz;if(Math.abs(cx)<=Hh&&Math.abs(cz)<=Hh)R.push({id:'nbcamp_'+k,n:'Trại cướp',d:'Trại cướp ở vùng bên: tới gần mới thấy bọn chúng.',ic:'⚔️',x:cx,z:cz,r:200});}}catch(e2){}}}catch(e){console.warn('làng tỉnh bên',e);}
       }catch(e){console.warn('vùng đại lục',e);}REG=R;try{if(typeof LD==='object')LD.gates=[];}catch(e){}};}
   /* nhiễu dùng cho màu đất: trên đại lục lấy hạt giống MÁY CHỦ (không theo tỉnh) để cùng với TGX/TGZ cho ra một bức màu liền mạch */
   {const _ni=noiseInit;noiseInit=function(seed){return _ni.call(this,DL.on&&S&&S.seed0?S.seed0:seed);};}
@@ -22858,11 +22859,7 @@ if(typeof window!=='undefined'&&typeof baseH==='function'){
         /* phóng gần hơn nữa (khung nhìn nằm trọn trong vùng đã nạp): vẽ lại đúng khung đang nhìn ở độ nét màn hình, thay cho ảnh cả tỉnh bị kéo giãn mờ */
         try{const lx=V.x0-DL.ox,lz=V.z0-DL.oz;if(DL.mv.z>=9&&lx>=-WSIZE/2&&lz>=-WOZ&&lx+V.span<=WSIZE/2&&lz+V.span<=WSIZE-WOZ){const key=[Math.round(lx),Math.round(lz),Math.round(V.span)].join(',');const D=DL.mdet;
             if(D&&D.key===key)c.drawImage(D.cv,0,0,W,W);else{if(D&&D.cv&&D.span){const s=W/V.span;c.drawImage(D.cv,(D.lx-lx)*s,(D.lz-lz)*s,D.span*s,D.span*s);}clearTimeout(DL.mdetT);DL.mdetT=setTimeout(()=>{try{if(!document.getElementById('dlmap'))return;const N=Math.max(240,Math.min(480,Math.round(W*pr*0.75)));DL.mdet={key,lx,lz,span:V.span,cv:mapRender(lx,lz,V.span,N)};dlMapDraw();}catch(e){}},160);}}}catch(e){}}
-      /* lưới tỉnh + tên tỉnh */
-      c.strokeStyle='rgba(255,255,255,.18)';c.lineWidth=1;const i0=Math.floor(V.x0/A)-1,i1=Math.ceil((V.x0+V.span)/A)+1,j0=Math.floor(V.z0/A)-1,j1=Math.ceil((V.z0+V.span)/A)+1;
-      for(let i=i0;i<=i1;i++){const p=X((i+0.5)*A);c.beginPath();c.moveTo(p,0);c.lineTo(p,W);c.stroke();}for(let j=j0;j<=j1;j++){const p=Z((j+0.5)*A);c.beginPath();c.moveTo(0,p);c.lineTo(W,p);c.stroke();}
-      c.textAlign='center';c.textBaseline='middle';if(A*k>46){c.font='600 11px system-ui';c.fillStyle='rgba(255,255,255,.55)';for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++){if(Math.hypot(i*A,j*A)>DL.R*1.02||dlBase(i*A,j*A)<0)continue;c.fillText(dlProvName(i*A,j*A),X(i*A),Z(j*A)-A*k*0.4);}}
-      c.strokeStyle='#ffd27a';c.lineWidth=2;c.strokeRect(X(DL.ox-A/2),Z(DL.oz-A/2),A*k,A*k);
+      /* đại lục liền một khối: không vẽ lưới, tên, khung tỉnh */c.textAlign='center';c.textBaseline='middle';
       const ico=(t,gx,gz,sz)=>{c.font=(sz||14)+'px system-ui';c.fillText(t,X(gx),Z(gz));};
       /* chơi chung: lãnh thổ theo tỉnh, cụm nhà người khác */
       try{if(typeof mpOn==='function'&&mpOn()){const dec=q=>/^q[a-z0-9]{2}$/.test(q)?[(parseInt(q[1],36)-18)*A,(parseInt(q[2],36)-18)*A]:null;c.font='bold 11px system-ui';
@@ -22880,7 +22877,7 @@ if(typeof window!=='undefined'&&typeof baseH==='function'){
       /* thước đo (1 m = 20 đơn vị) */{const m=[5,10,20,50,100,200,500,1000,2000,5000].find(m=>m*20*k>50)||5000,L=m*20*k;c.fillStyle='rgba(0,0,0,.55)';c.fillRect(11,W-15,L+2,5);c.fillStyle='#fff';c.fillRect(12,W-14,L,3);c.textAlign='left';c.textBaseline='alphabetic';c.font='600 11px system-ui';c.fillText(m>=1000?(m/1000)+' km':m+' m',12,W-20);}}catch(e){}}
   function dlMapZoom(f,gx,gz){const v=DL.mv||(DL.mv={z:1,cx:0,cz:0}),nz=Math.max(1,Math.min(220,v.z*f));if(gx!=null){const kk=1-v.z/nz;v.cx+=(gx-v.cx)*kk;v.cz+=(gz-v.cz)*kk;}v.z=nz;dlMapDraw();}
   if(typeof mapHtml==='function'){const _mh=mapHtml;mapHtml=function(){let h=_mh.apply(this,arguments);try{if(DL.on){if(!DL.mv)DL.mv={z:6,cx:P.x+DL.ox,cz:P.z+DL.oz};
-        h=`<div class="landbox dl-map"><b>🌏 Đại lục · ${esc('Tỉnh '+dlProvName(DL.ox,DL.oz))} · ${(z=>z.ic+' '+esc(z.n))(dlZoneAt(DL.ox+P.x,DL.oz+P.z))}</b><div class="dl-zl small">❄️ Lạnh phương Bắc · 🌴 Nhiệt đới · 🌾 Thảo nguyên · 🎋 Đồi tre · 🌼 Đồng hoa · 🌳 Ôn hoà</div><div class="dl-mw"><canvas id="dlmap"></canvas><div class="dl-mb"><button class="btn sm" data-a="dlz" data-v="in">＋</button><button class="btn sm" data-a="dlz" data-v="out">−</button><button class="btn sm" data-a="dlz" data-v="me" title="Về chỗ mình">◎</button><button class="btn sm" data-a="dlz" data-v="all" title="Cả đại lục">🌏</button></div></div>
+        h=`<div class="landbox dl-map"><b>🌏 Đại lục · ${(z=>z.ic+' '+esc(z.n))(dlZoneAt(DL.ox+P.x,DL.oz+P.z))}</b><div class="dl-zl small">❄️ Lạnh phương Bắc · 🌴 Nhiệt đới · 🌾 Thảo nguyên · 🎋 Đồi tre · 🌼 Đồng hoa · 🌳 Ôn hoà</div><div class="dl-mw"><canvas id="dlmap"></canvas><div class="dl-mb"><button class="btn sm" data-a="dlz" data-v="in">＋</button><button class="btn sm" data-a="dlz" data-v="out">−</button><button class="btn sm" data-a="dlz" data-v="me" title="Về chỗ mình">◎</button><button class="btn sm" data-a="dlz" data-v="all" title="Cả đại lục">🌏</button></div></div>
           <span class="small muted">Kéo để dời, lăn chuột hoặc chụm hai ngón để phóng. Khung vàng: tỉnh đang đứng · chấm trắng: bạn · 🏠 nơi bắt đầu · 🚩 số lãnh thổ · chấm cam: nhà người khác. Chạm vào bản đồ trong tỉnh đang đứng để cắm cờ 📍 dẫn đường.</span></div>
           <details class="dl-old"><summary>Lãnh địa, tài nguyên và bản đồ chi tiết của tỉnh</summary>${h.replace(/ Cổng sang vùng khác có dấu ⛩️ trên bản đồ: [^<]*/,'')}</details>`;setTimeout(dlMapDraw,60);}}catch(e){}return h;};}
   (function(){try{const st=document.createElement('style');st.textContent='.dl-map .dl-mw{position:relative;margin:8px 0 6px}.dl-map #dlmap{width:100%;aspect-ratio:1/1;max-height:72vh;display:block;border-radius:12px;touch-action:none;cursor:grab;background:#26547a}.dl-map .dl-mb{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}.dl-map .dl-mb .btn{min-width:38px;padding:6px 0;font-size:17px;font-weight:700;color:#fff;background:rgba(30,24,18,.86);border:1px solid rgba(255,210,122,.5)}.dl-old{margin-top:8px}.dl-old>summary{cursor:pointer;padding:8px 4px;opacity:.85}';document.head.appendChild(st);
@@ -22888,7 +22885,7 @@ if(typeof window!=='undefined'&&typeof baseH==='function'){
     document.addEventListener('pointerdown',e=>{const cv=e.target&&e.target.id==='dlmap'?e.target:null;if(!cv)return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1)moved=0;if(pts.size===2){const a=[...pts.values()];pd=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);}try{cv.setPointerCapture(e.pointerId);}catch(er){}},true);
     document.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const cv=document.getElementById('dlmap');if(!cv)return;const p=pts.get(e.pointerId),r=cv.getBoundingClientRect(),V=dlMV();if(pts.size===1){const dx=e.clientX-p[0],dy=e.clientY-p[1];moved+=Math.abs(dx)+Math.abs(dy);DL.mv.cx-=dx/r.width*V.span;DL.mv.cz-=dy/r.height*V.span;pts.set(e.pointerId,[e.clientX,e.clientY]);dlMapDraw();}
       else if(pts.size===2){pts.set(e.pointerId,[e.clientX,e.clientY]);const a=[...pts.values()],d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pd>0&&d>0){const mx=(a[0][0]+a[1][0])/2,my=(a[0][1]+a[1][1])/2;moved+=9;dlMapZoom(d/pd,V.x0+(mx-r.left)/r.width*V.span,V.z0+(my-r.top)/r.height*V.span);}pd=d;}},true);
-    const up=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);const cv=document.getElementById('dlmap');if(cv&&pts.size===0&&moved<=6&&e.type==='pointerup'){const [gx,gz]=g(e,cv),lx=gx-DL.ox,lz=gz-DL.oz;if(Math.hypot(lx,lz)<WR){S.mark={x:+lx.toFixed(0),z:+lz.toFixed(0)};try{sfx('pick');}catch(er){}uiToast('📍 Đã cắm cờ: la bàn sẽ chỉ hướng tới đó.','');save();dlMapDraw();}else uiToast('Chỗ đó thuộc tỉnh khác: đi sang tỉnh đó rồi mới cắm cờ được.','');}};
+    const up=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);const cv=document.getElementById('dlmap');if(cv&&pts.size===0&&moved<=6&&e.type==='pointerup'){const [gx,gz]=g(e,cv),lx=gx-DL.ox,lz=gz-DL.oz;{S.mark={x:+lx.toFixed(0),z:+lz.toFixed(0)};try{sfx('pick');}catch(er){}uiToast('📍 Đã cắm cờ: la bàn sẽ chỉ hướng tới đó.','');save();dlMapDraw();}}};
     document.addEventListener('pointerup',up,true);document.addEventListener('pointercancel',up,true);
     document.addEventListener('wheel',e=>{const cv=e.target&&e.target.id==='dlmap'?e.target:null;if(!cv)return;e.preventDefault();const [gx,gz]=g(e,cv);dlMapZoom(e.deltaY<0?1.25:0.8,gx,gz);},{passive:false,capture:true});
     document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-a="dlz"]');if(!b)return;e.stopImmediatePropagation();const v=b.dataset.v;if(v==='in')dlMapZoom(1.6);else if(v==='out')dlMapZoom(1/1.6);else if(v==='me'){DL.mv={z:Math.max(8,DL.mv?DL.mv.z:8),cx:P.x+DL.ox,cz:P.z+DL.oz};dlMapDraw();}else{DL.mv={z:1,cx:0,cz:0};dlMapDraw();}},true);
@@ -22918,7 +22915,7 @@ if(typeof window!=='undefined'&&typeof baseH==='function'){
       const nox=S.dl.ox+dx,noz=S.dl.oz+dz;dlMoveState(dx,dz);/* thú cưỡi (ngựa, voi) ở đại lục dùng chung một hệ toạ độ đã dời ở trên: ghi lại tỉnh mới, không thì con đang cưỡi bị coi là ở tỉnh cũ và người chơi rớt xuống đất */try{for(const m of S.mounts||[])if(m&&m.x!=null)m.land=S.land;if(G.mnt){G.mnt.x=+P.x.toFixed(1);G.mnt.z=+P.z.toFixed(1);S.mntOn=G.mnt.id;}}catch(e){}S.wx=null;G.walkTo=null;G.act=null;try{if(typeof AQ==='object'&&AQ.on)aqStop();}catch(e){}
       /* cách nhanh: dựng lại vùng mới ngay trong trang (không tải lại, giữ bộ vẽ, mô hình, shader). Cứ 6 lần thì tải lại trang một lần để dọn bộ nhớ đồ hoạ; lỗi giữa chừng cũng quay về cách tải lại. */
       /* trước: cứ 6 lần tải lại trang (vì cảnh cũ rò ~150 MB mỗi lần). Đã chặn rò (dlRebuild tháo cảnh cũ): đo 6 lần liền bộ nhớ lên xuống 385–790 MB rồi trả lại → giờ 30 lần mới tải lại */
-      if(!DL.noIn&&(DL.inN|0)<100000){/* không che màn hình: khung vẽ giữ nguyên hình đang thấy trong lúc dựng vùng mới (1-2 giây), chỉ hiện một dòng báo nhỏ */try{dlCard(nox,noz);}catch(e){}if(typeof saveNow==='function')saveNow();else save();DL.inN=(DL.inN|0)+1;G.ldLeaving=1;/* giữ màn hố đen tới khi dựng xong */setTimeout(()=>{let ok=false;try{ok=dlRebuild();}catch(e){console.warn('dựng lại tại chỗ',e);}if(ok){DL.busy=0;G.ldLeaving=0;try{dlCardOff();}catch(e){}DL.doneMs=Math.round(performance.now()-DL.shiftAt);DL.shiftAt=0;try{ldHoleOff();}catch(e){}try{save();}catch(e){}}else{DL.noIn=1;try{dlCardOff(1);ldHole('Đang nạp vùng đất kế tiếp…');}catch(e){}try{sessionStorage.setItem('ld-cont','1');sessionStorage.setItem('ld-cont-n','vùng đất kế tiếp');sessionStorage.removeItem('ldtt-autoh');}catch(e){}G.ldLeaving=2;location.reload();}},320);return true;}
+      if(!DL.noIn&&(DL.inN|0)<100000){/* không che màn hình: khung vẽ giữ nguyên hình đang thấy trong lúc dựng vùng mới (1-2 giây), chỉ hiện một dòng báo nhỏ *//* đại lục liền một khối: không hiện biển chuyển vùng nữa */if(typeof saveNow==='function')saveNow();else save();DL.inN=(DL.inN|0)+1;G.ldLeaving=1;/* giữ màn hố đen tới khi dựng xong */setTimeout(()=>{let ok=false;try{ok=dlRebuild();}catch(e){console.warn('dựng lại tại chỗ',e);}if(ok){DL.busy=0;G.ldLeaving=0;try{dlCardOff();}catch(e){}DL.doneMs=Math.round(performance.now()-DL.shiftAt);DL.shiftAt=0;try{ldHoleOff();}catch(e){}try{save();}catch(e){}}else{DL.noIn=1;try{dlCardOff(1);ldHole('Đang nạp vùng đất kế tiếp…');}catch(e){}try{sessionStorage.setItem('ld-cont','1');sessionStorage.setItem('ld-cont-n','vùng đất kế tiếp');sessionStorage.removeItem('ldtt-autoh');}catch(e){}G.ldLeaving=2;location.reload();}},320);return true;}
       try{ldHole('Đang nạp vùng đất kế tiếp…');sessionStorage.setItem('ld-cont-n','vùng đất kế tiếp');}catch(e){}
       G.ldLeaving=1;if(typeof saveNow==='function')saveNow();else save();G.ldLeaving=2;try{sessionStorage.setItem('ld-cont','1');sessionStorage.removeItem('ldtt-autoh');}catch(e){}
       const go=()=>{if(G.ldGone)return;G.ldGone=1;try{location.reload();}catch(e){}};
@@ -22963,6 +22960,8 @@ if(typeof window!=='undefined'&&typeof baseH==='function'){
     DL.lastMs=Math.round(performance.now()-t0);return G.on===true;}
   setInterval(()=>{try{if(DL.on&&typeof G==='object'&&G.on&&!G.ldLeaving&&!DL.busy&&P.model&&G.animals&&G.animals.length){const el=document.getElementById('ldhole');if(el&&!el.classList.contains('out')){ldHoleOff();if(DL.shiftAt){DL.doneMs=Math.round(performance.now()-DL.shiftAt);DL.shiftAt=0;}}}}catch(e){}},200);
   setInterval(()=>{try{if(!DL.on||typeof G!=='object'||!G.on||G.ldLeaving||DL.busy||!S||G.work||G.build||G.panel)return;/* sang hẳn địa phận tỉnh bên (quá ranh giới 25 m) thì chuyển tỉnh */const A=dlA(),nx=Math.round((S.dl.ox+P.x)/A)*A-S.dl.ox,nz=Math.round((S.dl.oz+P.z)/A)*A-S.dl.oz;if((nx||nz)&&Math.hypot(P.x,P.z)-Math.hypot(P.x-nx,P.z-nz)>1000)dlShift();}catch(e){}},700);
+  /* ĐI VÀO MIỀN KHÁC (rừng nhiệt đới, thảo nguyên…): chỉ hiện một dòng nhỏ tên miền, không che màn hình. Phải ở hẳn miền mới 2 nhịp liền mới báo, tránh nhấp nháy ở chỗ giáp ranh. */
+  setInterval(()=>{try{if(!DL.on||typeof G!=='object'||!G.on||DL.busy||!S||!S.dl||G.panel)return;const z=dlZoneAt(DL.ox+P.x,DL.oz+P.z);if(!z||!z.n)return;if(DL.zn==null){DL.zn=z.n;return;}if(z.n===DL.zn){DL.zc=null;return;}if(DL.zc!==z.n){DL.zc=z.n;return;}DL.zn=z.n;DL.zc=null;if(performance.now()-(DL.zt||0)<45000)return;DL.zt=performance.now();dlChip((z.ic||'🧭')+' '+z.n,2800);}catch(e){}},1500);
 
 }
 /* ===================== tuonglinh: TƯỚNG LĨNH · QUÂN SỐ · CHIẾN THUẬT · BẢNG "PHÁT TRIỂN" =====================
@@ -24016,6 +24015,150 @@ if(typeof spMpOpts==='function'){const _o=spMpOpts;spMpOpts=function(M){return _
 .vc-side{display:flex;flex-direction:column;gap:4px}.vc-side button{width:34px;height:25px;border-radius:9px;border:1px solid var(--line);background:var(--pn);color:var(--fg);font-size:13px;line-height:1;padding:0}.vc-side button.off{opacity:.6}
 .vc-pop{position:absolute;bottom:64px;right:0;width:min(270px,calc(100vw - 28px));max-height:60vh;overflow-y:auto;padding:8px 12px 4px;border-radius:14px;background:#2a1d14;border:2px solid var(--acc);box-shadow:0 10px 30px rgba(0,0,0,.5);color:var(--fg)}.vcbox.lh .vc-pop{right:auto;left:0}
 .vc-pop .vc-t{display:block;font-size:15px;margin-bottom:2px}.vc-pop .sp-seg .tb{font-size:12px;min-height:36px}body.building .vcbox,body.pan .vcbox{visibility:hidden}`;document.head.appendChild(s);})();
+/* ===================== PHỤ TRÁCH: MỖI MẢNG CỦA LÀNG CÓ MỘT NGƯỜI ĐỨNG ĐẦU, TỰ LO PHÁT TRIỂN LÊN MỨC CAO NHẤT =====================
+   Bảng 👥 Dân làng có khung "🏛️ Người phụ trách" với ba vị trí:
+     🌾 Trưởng ruộng  : mở rộng luống đất, làm ruộng lúa nước, mương, giếng, kho thóc, cối giã; giữ đủ người làm ruộng.
+     🏠 Trưởng nhà cửa: nâng nhà chính qua từng cấp, lo đủ chỗ ngủ cho cả làng, dựng kho, bếp, xưởng, nhà dài, đền, chợ; giữ đủ thợ xây.
+     ⚔️ Trưởng quân   : dựng vọng gác, trại lính, kho vũ khí, trường bắn, nhà chỉ huy; giữ đủ lính, người canh, người giữ cổng.
+   Mỗi mảng có 5 CẤP (cấp 5 là cao nhất), mỗi cấp một danh sách mục tiêu. Người phụ trách cứ một lúc lại xét mục tiêu còn thiếu của cấp kế tiếp
+   rồi làm MỘT việc: tìm bãi đất và cắm mốc công trình còn thiếu (thợ xây của làng dựng dần bằng vật liệu trong kho), hoặc đưa người đang rảnh
+   vào đúng việc. Mỗi mảng chỉ để một công trình dở dang một lúc cho vật liệu khỏi dàn trải. Thiếu gì (vật liệu, người rảnh, chưa mở cách làm)
+   thì ghi rõ trong sổ của mảng đó.
+   Đủ mục tiêu thì mảng lên cấp, cả làng được thưởng (chỉ khi còn người phụ trách):
+     ruộng: cây trồng lớn nhanh hơn 6% mỗi cấp · nhà cửa: công trường dựng nhanh hơn 6% mỗi cấp · quân: lính, người canh đánh mạnh hơn 5% mỗi cấp.
+   Người phụ trách giỏi (cấp cao, đúng sở trường) xét việc dày hơn. Lưu ở S.pt. */
+const PHX={next:{},cur:0};
+function phxS(){if(!S.pt||typeof S.pt!=='object')S.pt={r:{},log:[]};if(!S.pt.r||typeof S.pt.r!=='object')S.pt.r={};if(!Array.isArray(S.pt.log))S.pt.log=[];return S.pt;}
+const phxDone=b=>b.prog==null&&!b.remote;
+const phxKs=k=>Array.isArray(k)?k:[k];
+const phxCnt=k=>{const L=phxKs(k);return (S.builds||[]).filter(b=>phxDone(b)&&L.includes(b.k)).length;};
+const phxQH=id=>{try{return qhCount(id);}catch(e){return 0;}};
+const phxJobN=j=>(S.folk||[]).filter(f=>f.job===j).length;
+const phxBeds=()=>(S.builds||[]).filter(b=>{const d=pieceDef(b.k);return d&&d.bed&&phxDone(b);}).length;
+const phxPN=k=>{const d=pieceDef(k);return d?d.n:k;};
+const phxQN=id=>{const q=QH.find(x=>x.id===id);return q?q.n.replace(/ · cấp \d+$/,''):id;};
+function phxHome(){try{return (typeof aqBed==='function'&&aqBed())||(typeof aqFire==='function'&&aqFire())||{x:P.x,z:P.z};}catch(e){return {x:P.x,z:P.z};}}
+/* ---------- MỤC TIÊU ----------
+   p: công trình đơn (mã hoặc danh sách mã thay thế nhau) · q: loại nhà trong Quy hoạch · j: số người làm một việc
+   h: cấp nhà chính · bed: số chỗ ngủ dư so với số người trong làng */
+const PHXG={
+ p:(k,n,o)=>Object.assign({ty:'p',k,n,t:(o&&o.t)||phxPN(phxKs(k)[0])},o||{}),
+ q:(id,n)=>({ty:'q',id,n:n||1,t:phxQN(id)}),
+ j:(j,n)=>({ty:'j',j,n,t:(typeof dlName==='function'?dlName(j):j)}),
+ h:n=>({ty:'h',n,t:'Nhà chính cấp '+n}),
+ bed:n=>({ty:'bed',n,t:'Chỗ ngủ dư '+n+' so với số người'})};
+const PHX_R=[
+ {id:'farm',ic:'🌾',n:'Ruộng đồng',ti:'Trưởng ruộng',sp:'gather',fx:lv=>`cây trồng lớn nhanh hơn ${lv*6}%`,
+  L:[{n:'Mảnh vườn đầu',g:[PHXG.p('farm',4),PHXG.j('farm',1)]},
+     {n:'Vườn ruộng',g:[PHXG.p('farm',8),PHXG.p('scarecrow',1),PHXG.p(['granary','granaryBamboo','granaryBig'],1,{t:'Kho thóc'}),PHXG.j('farm',2)]},
+     {n:'Ruộng nước',g:[PHXG.p('paddy',4),PHXG.p('channel',2),PHXG.p(['well','wellStone'],1,{t:'Giếng'}),PHXG.j('farm',3)]},
+     {n:'Cánh đồng lúa',g:[PHXG.p('paddy',8),PHXG.p(['mortar','footMortar'],1,{t:'Cối giã gạo'}),PHXG.p('farm',12),PHXG.j('farm',4)]},
+     {n:'Vựa lúa',g:[PHXG.p('paddy',16),PHXG.p('granaryBig',1),PHXG.p('channel',6),PHXG.j('farm',5)]}]},
+ {id:'home',ic:'🏠',n:'Nhà cửa',ti:'Trưởng nhà cửa',sp:'wood',fx:lv=>`công trường dựng nhanh hơn ${lv*6}%`,
+  L:[{n:'Mái ấm',g:[PHXG.h(1),PHXG.bed(1),PHXG.j('build',1)]},
+     {n:'Nếp nhà',g:[PHXG.h(2),PHXG.q('qh_kho'),PHXG.q('qh_bep')]},
+     {n:'Xóm nhỏ',g:[PHXG.h(3),PHXG.q('qh_xuong'),PHXG.bed(2),PHXG.j('build',2)]},
+     {n:'Làng khang trang',g:[PHXG.h(4),PHXG.q('qh_dai'),PHXG.q('qh_nghien')]},
+     {n:'Làng trù phú',g:[PHXG.h(5),PHXG.q('qh_tho'),PHXG.q('qh_cho'),PHXG.bed(3),PHXG.j('build',3)]}]},
+ {id:'army',ic:'⚔️',n:'Quân đội',ti:'Trưởng quân',sp:'guard',fx:lv=>`lính, người canh đánh mạnh hơn ${lv*5}%`,
+  L:[{n:'Đội canh',g:[PHXG.q('qh_gac'),PHXG.j('guard',1)]},
+     {n:'Trại lính',g:[PHXG.q('qh_linh'),PHXG.j('soldier',2),PHXG.j('gate',1)]},
+     {n:'Đội quân',g:[PHXG.q('qh_vukhi'),PHXG.j('soldier',4),PHXG.j('guard',2)]},
+     {n:'Quân thiện chiến',g:[PHXG.q('qh_truongban'),PHXG.j('soldier',6)]},
+     {n:'Đạo quân hùng mạnh',g:[PHXG.q('qh_chihuy'),PHXG.q('qh_gac',2),PHXG.j('soldier',8),PHXG.j('guard',3)]}]}];
+const PHX_MAX=5;
+function phxHave(g){try{if(g.ty==='p')return phxCnt(g.k);if(g.ty==='q')return phxQH(g.id);if(g.ty==='j')return phxJobN(g.j);if(g.ty==='h'){G._cnT=null;return typeof cnLv==='function'?cnLv():0;}if(g.ty==='bed')return phxBeds()-(S.folk||[]).length;}catch(e){}return 0;}
+const phxOk=g=>phxHave(g)>=g.n;
+/* cấp hiện tại = số cấp liền nhau đã đủ mục tiêu (mất công trình, mất người thì có thể tụt) */
+function phxLv(R){let lv=0;for(const L of R.L){if(L.g.every(phxOk))lv++;else break;}return lv;}
+function phxFolk(u){return (S.folk||[]).find(f=>f.uid===u)||null;}
+function phxUid(f){try{if(typeof qdUid==='function')return qdUid(f);}catch(e){}if(!f.uid){S.fseq=(S.fseq||1000)+1;f.uid=S.fseq;}return f.uid;}
+function phxWho(rid){const e=phxS().r[rid];if(!e||!e.u)return null;const f=phxFolk(e.u);if(!f||f.cap){return null;}return f;}
+/* thưởng của từng mảng: chỉ khi còn người phụ trách */
+function phxBonus(rid){const f=phxWho(rid);if(!f)return 0;const R=PHX_R.find(x=>x.id===rid);return R?phxLv(R):0;}
+function phxLog(rid,m){const s=phxS();s.log.unshift({r:rid,d:(()=>{try{return typeof wcAge==='function'?wcAge():(S.day|0)+1;}catch(e){return (S.day|0)+1;}})(),h:Math.floor(S.hour||0),m});if(s.log.length>40)s.log.length=40;}
+/* ---------- CẮM MỐC KHÔNG CẦN NGƯỜI CHƠI CẦM TAY ----------
+   Đi đúng con đường người chơi dùng (bản vẽ → đặt) để công trình mang đủ dấu như khi tự cắm mốc (loại nhà, nhóm bản vẽ). Tạm tắt các dòng báo của bước đặt. */
+/* xét bản vẽ như khi người chơi đứng ngay tại bãi đất (điều kiện "xa quá" của bước đặt tay che mất các điều kiện khác: vướng, rơi xuống nước…) */
+function phxPlanAt(parts,x,z,q){const px=P.x,pz=P.z;P.x=x;P.z=z;try{return b4BpPlan(parts,x,z,q);}finally{P.x=px;P.z=pz;}}
+function phxSpot(parts,cx,cz){const C=CELL;cx=Math.round(cx/C)*C;cz=Math.round(cz/C)*C;for(let r=C*2;r<=C*24;r+=C*2){const n=Math.max(8,Math.round(r/C)*2);for(let a=0;a<n;a++){const ang=a/n*6.283+r*0.37,tx=Math.round((cx+Math.cos(ang)*r)/C)*C,tz=Math.round((cz+Math.sin(ang)*r)/C)*C;
+      try{if(wdAt(tx,tz)>0||slopeAt(tx,tz)>0.22)continue;}catch(e){}for(let q=0;q<4;q++){let pl=null;try{pl=phxPlanAt(parts,tx,tz,q);}catch(e){continue;}if(pl&&!pl.why)return {x:tx,z:tz,q};}}}return null;}
+function phxPlace(bp,parts,spot,rid,qid){if(G.build)return 0;let r=null;try{r=phxPlanAt(parts,spot.x,spot.z,spot.q);}catch(e){console.warn('phụ trách cắm mốc',e);return 0;}
+  if(!r||!r.plan||!r.plan.length||r.why)return 0;const st=b4S(),gid=st.seq++;let n=0;
+  for(const p of r.plan){const d=p.d;const b={id:S.bseq++,k:p.k,x:+p.x.toFixed(1),y:+(p.y!=null?p.y:groundY(p.x,p.z)).toFixed(1),z:+p.z.toFixed(1),r:p.r,prog:0,lv:p.lv||0,bpg:gid,ptr:rid};
+    if(typeof STG==='object'&&STG[p.k])b.paid=0;else b.bpPay=1;if(qid){b.ht=qid;b.hg=gid;}S.builds.push(b);structAdd(b,true);if(d.store)S.store[b.id]=Array(d.store).fill(null);if(d.fuel)S.fuel[b.id]=0;if(p.k==='rainBarrel'||p.k==='beeBox')S.tank[b.id]=0;n++;}
+  st.prj[gid]={n:bp.n,t:S.day||0,c:n};try{SI.forEach(e=>e.api&&e.api.flush());decoRebuild();flameSync();}catch(e){}try{cnt('cnt','blueprint');if(qid)cnt('cnt','qh');}catch(e){}save();return n;}
+/* các phần đang dở của mảng này (do người phụ trách cắm mốc) */
+const phxOpen=rid=>(S.builds||[]).filter(b=>b.ptr===rid&&b.prog!=null&&!b.remote);
+/* vật liệu còn phải trả cho các phần đang dở, so với kho của làng */
+function phxStock(){const m={};try{for(const b of S.builds){if(b.remote||b.prog!=null)continue;const d=pieceDef(b.k);if(!d||!d.store)continue;const st=S.store&&S.store[b.id];if(!Array.isArray(st))continue;for(const s of st)if(s&&s.id)m[s.id]=(m[s.id]||0)+(s.n||1);}}catch(e){}return m;}
+function phxNeed(rid){const need={};for(const b of phxOpen(rid)){const d=pieceDef(b.k);if(!d||!d.cost)continue;if(!(b.bpPay||b.paid===0))continue;for(const k in d.cost)need[k]=(need[k]||0)+d.cost[k];}const st=phxStock(),miss=[];for(const k in need){const h=st[k]||0;if(h<need[k])miss.push([k,need[k]-h]);}return miss;}
+const phxItemN=k=>{try{return (ITEMS[k]&&ITEMS[k].n)||k;}catch(e){return k;}};
+/* bản vẽ rời cho công trình đơn (luống, ruộng, mương, kho thóc…): xếp thành dải gọn */
+function phxPieceParts(k,cnt){const C=CELL,d=pieceDef(k),fp=(d&&d.fp)||[1,1],w=Math.max(1,fp[0]|0),h=Math.max(1,fp[1]|0),cols=Math.min(cnt,w>1?2:4),P=[];
+  for(let i=0;i<cnt;i++){const a=i%cols,b=Math.floor(i/cols);P.push([k,(a*w+w/2)*C,(b*h+h/2)*C,null,0,0]);}return P;}
+/* chỗ đặt ruộng: quanh ruộng đã có, không thì quanh nhà */
+function phxFarmC(){const L=(S.builds||[]).filter(b=>!b.remote&&['farm','paddy','channel'].includes(b.k));if(!L.length)return phxHome();let x=0,z=0;for(const b of L){x+=b.x;z+=b.z;}return {x:x/L.length,z:z/L.length};}
+const PHX_BEDQ=['qh_dai','qh_nua','qh_tron','qh_san','qh_sanla','qh_bondoc','qh_linh'];
+function phxQBeds(id){try{const q=QH.find(x=>x.id===id);if(!q)return 0;return qhParts(q).filter(p=>{const d=pieceDef(p[0]);return d&&d.bed;}).length;}catch(e){return 0;}}
+function phxQOk(id){try{const q=QH.find(x=>x.id===id);if(!q)return 'Không có kiểu nhà này';if(typeof mkHouseOk==='function'&&!mkHouseOk(id))return `${phxQN(id)} chưa mở (nhân vật cần lên cấp cao hơn)`;const miss=b4BpMissing(qhParts(q));if(miss.length)return `chưa biết làm ${miss.slice(0,3).map(phxPN).join(', ')} cho ${phxQN(id)}`;}catch(e){return 'lỗi bản vẽ';}return '';}
+/* MỘT việc cho mục tiêu g của mảng R: trả về câu ghi sổ (đã làm gì / vướng gì) */
+function phxAct(R,g,f){const left=g.n-phxHave(g);if(left<=0)return null;
+  if(g.ty==='j'){const pool=(S.folk||[]).filter(x=>(x.job||'idle')==='idle'&&!(x.cap&&(g.j==='soldier'||g.j==='gate'||g.j==='guard')));if(!pool.length)return {w:`Cần thêm ${left} người ${g.t.toLowerCase()} nhưng làng không còn ai rảnh. Nhận thêm người hoặc rút bớt người từ việc khác.`};
+    pool.sort((a,b)=>((danSp(b)===g.j)-(danSp(a)===g.j))||(danLv(b)-danLv(a)));const p=pool[0];p.job=g.j;p._st='idle';return {d:`Giao ${p.n} làm ${g.t}.`};}
+  if(phxOpen(R.id).length)return null;/* một công trình dở một lúc: để thợ xây làm xong đã */
+  if(g.ty==='p'){const ks=phxKs(g.k);let k=null,why='';for(const c of ks){const d=pieceDef(c);if(!d){continue;}if(b4BpMissing([[c]]).length){why=why||`chưa biết làm ${d.n}`;continue;}k=c;break;}if(!k)return {w:`Chưa cắm mốc được ${g.t}: ${why||'chưa mở cách làm'}. Làm tiếp nhiệm vụ để mở.`};
+    const n=Math.min(left,/paddy|farm|channel/.test(k)?4:2),parts=phxPieceParts(k,n),c=R.id==='farm'?phxFarmC():phxHome(),sp=phxSpot(parts,c.x,c.z);if(!sp)return {w:`Không tìm được bãi đất phẳng gần làng cho ${phxPN(k)}. Thử san nền hoặc dọn cây.`};
+    const m=phxPlace({id:'pt_'+k,n:phxPN(k),ic:R.ic},parts,sp,R.id,null);return m?{d:`Cắm mốc ${m} ${phxPN(k).toLowerCase()} mới.`}:{w:`Cắm mốc ${phxPN(k)} không được.`};}
+  let qid=null;if(g.ty==='q')qid=g.id;else if(g.ty==='h'){const t=typeof CN_T!=='undefined'&&CN_T[g.n];qid=t&&t.id;}else if(g.ty==='bed'){qid=PHX_BEDQ.find(id=>phxQBeds(id)>0&&!phxQOk(id));if(!qid)return {w:'Cần thêm chỗ ngủ nhưng chưa mở được kiểu nhà nào có giường.'};}
+  if(!qid)return null;const why=phxQOk(qid);if(why)return {w:`Chưa dựng được: ${why}.`};if(S.builds.some(b=>b.ht===qid&&b.prog!=null&&!b.remote))return null;
+  const q=QH.find(x=>x.id===qid),parts=qhParts(q),c=phxHome(),sp=phxSpot(parts,c.x,c.z);if(!sp)return {w:`Không tìm được bãi đất phẳng đủ rộng gần nhà cho ${phxQN(qid)}. Thử san nền hoặc dọn cây quanh nhà.`};
+  const m=phxPlace(q.bp,parts,sp,R.id,qid);return m?{d:`Cắm mốc ${phxQN(qid)} (${m} phần).`}:{w:`Cắm mốc ${phxQN(qid)} không được.`};}
+/* thợ xây: có công trình dở mà làng không ai làm thợ xây thì đưa một người rảnh sang */
+function phxBuilder(R){if(!phxOpen(R.id).length||phxJobN('build')>0)return null;const p=(S.folk||[]).find(x=>(x.job||'idle')==='idle');if(!p)return {w:'Có công trình đang dở nhưng làng không có thợ xây và không còn ai rảnh.'};p.job='build';p._st='idle';return {d:`Giao ${p.n} làm thợ xây để dựng công trình đang dở.`};}
+function phxStep(R){const e=phxS().r[R.id];const f=phxWho(R.id);if(!f)return;const lv=phxLv(R);
+  if(lv>(e.best|0)){e.best=lv;phxLog(R.id,`🎉 ${R.n} lên cấp ${lv}: ${R.L[lv-1].n}.`);try{uiToast(`${R.ic} ${f.n} (${R.ti.toLowerCase()}): ${R.n} lên cấp ${lv} · ${R.L[lv-1].n}. ${lv>=PHX_MAX?'Đã tới mức cao nhất!':'Cả làng: '+R.fx(lv)+'.'}`,'gold');sfx('level');}catch(er){}}
+  if(lv>=PHX_MAX){const r=R.id==='home'?phxBuilder(R):null;if(r&&r.d)phxLog(R.id,r.d);return;}
+  const L=R.L[lv];let out=null;for(const g of L.g){if(phxOk(g))continue;const r=phxAct(R,g,f);if(r){out=r;if(r.d)break;}}
+  if(!out||!out.d){const b=phxBuilder(R);if(b)out=b;}
+  if(!out&&phxOpen(R.id).length){const miss=phxNeed(R.id);out=miss.length?{w:`Công trình đang dở thiếu trong kho: ${miss.slice(0,4).map(([k,n])=>n+' '+phxItemN(k)).join(', ')}.`}:{i:1};}
+  if(!out)return;if(out.d){phxLog(R.id,out.d);e.w='';}else if(out.w&&out.w!==e.w){e.w=out.w;phxLog(R.id,'⚠️ '+out.w);}}
+/* nhịp xét việc: mỗi mảng có hẹn riêng; người phụ trách cấp cao, đúng sở trường thì xét dày hơn */
+function phxGap(R){const f=phxWho(R.id);if(!f)return 60;return Math.max(18,60-4*(danLv(f)-1)-(danSp(f)===R.sp?12:0));}
+setInterval(()=>{try{if(typeof G!=='object'||!G.on||!S||!S.folk||G.panel||G.build||G.sleeping||G.ldLeaving)return;if(typeof DL==='object'&&DL.busy)return;const s=phxS(),now=performance.now();
+    const R=PHX_R[PHX.cur%PHX_R.length];PHX.cur++;if(!s.r[R.id]||!s.r[R.id].u)return;if(!phxWho(R.id)){const e=s.r[R.id];phxLog(R.id,`${R.ti} không còn ở làng: vị trí bỏ trống.`);e.u=0;return;}
+    if(now<(PHX.next[R.id]||0))return;PHX.next[R.id]=now+phxGap(R)*1000;phxStep(R);}catch(e){console.warn('phụ trách',e);}},5000);
+/* ---------- THƯỞNG ---------- */
+{const _ct=cropsTick;cropsTick=function(gd){return _ct.call(this,gd*(1+0.06*phxBonus('farm')));};}
+{const _sw=siteWork;siteWork=function(b){return _sw.apply(this,arguments)/(1+0.06*phxBonus('home'));};}
+{const _dd=danDmg;danDmg=function(f){const v=_dd.apply(this,arguments);try{if(f&&(f.job==='soldier'||f.job==='guard'||f.job==='gate'))return v*(1+0.05*phxBonus('army'));}catch(e){}return v;};}
+/* ---------- BẢNG ---------- */
+function phxGoalHtml(g){const h=phxHave(g),ok=h>=g.n;return `<li class="${ok?'ok':''}">${ok?'✅':'⬜'} ${esc(g.t)} <span class="muted">${g.ty==='h'?'cấp '+Math.max(0,h)+'/'+g.n:g.ty==='bed'?(h>=0?'dư '+h:'thiếu '+(-h))+'/'+g.n:Math.max(0,h)+'/'+g.n}</span></li>`;}
+function phxHtml(){try{const s=phxS(),L=S.folk||[];let h=`<div class="phx-box"><div class="phx-hd"><b>🏛️ Người phụ trách</b><span class="small muted">Giao mỗi mảng cho một người: họ tự chọn chỗ cắm mốc công trình, đưa người rảnh vào việc, mở rộng dần tới cấp ${PHX_MAX}.</span></div>`;
+    if(!L.some(f=>!f.cap))h+=`<p class="small muted">Làng chưa có ai (hoặc chỉ có tù binh chưa quy phục). Nhận người vào làng rồi quay lại giao việc phụ trách.</p>`;
+    for(const R of PHX_R){const e=s.r[R.id]||{},f=phxWho(R.id),lv=phxLv(R),nx=R.L[lv];
+      h+=`<div class="phx-c"><div class="phx-t"><span class="phx-ic">${R.ic}</span><b>${R.n}</b><span class="phx-lv">Cấp ${lv}/${PHX_MAX}${lv?' · '+esc(R.L[lv-1].n):''}</span></div><div class="phx-bar">${R.L.map((_,i)=>`<i class="${i<lv?'on':''}"></i>`).join('')}</div>`;
+      if(f)h+=`<div class="phx-who">👤 <b>${esc(f.n)}</b> <span class="small muted">${esc(R.ti.toLowerCase())} · cấp ${danLv(f)}${danSp(f)===R.sp?' · đúng sở trường':''}</span><span class="phx-btns"><button class="btn sm ghost" data-a="phxpick" data-r="${R.id}">Đổi người</button><button class="btn sm ghost" data-a="phxoff" data-r="${R.id}">Thôi</button></span></div>`+(lv?`<div class="small phx-fx">✨ Cả làng đang được: ${R.fx(lv)}</div>`:'');
+      else h+=`<div class="phx-who"><span class="small muted">Chưa có ${R.ti.toLowerCase()}.</span><span class="phx-btns"><button class="btn sm" data-a="phxpick" data-r="${R.id}">Chọn người</button></span></div>`;
+      if(G.phxPick===R.id){const C=L.filter(x=>!x.cap&&!PHX_R.some(o=>o.id!==R.id&&s.r[o.id]&&s.r[o.id].u&&s.r[o.id].u===x.uid));C.sort((a,b)=>((danSp(b)===R.sp)-(danSp(a)===R.sp))||(danLv(b)-danLv(a)));
+        h+=`<div class="phx-pick">${C.length?C.map(x=>`<button class="btn sm${danSp(x)===R.sp?'':' ghost'}" data-a="phxset" data-r="${R.id}" data-i="${L.indexOf(x)}">${esc(x.n)} · cấp ${danLv(x)}${danSp(x)===R.sp?' ⭐':''}</button>`).join(''):'<span class="small muted">Không còn ai để chọn (mỗi người chỉ phụ trách một mảng).</span>'}<button class="btn sm ghost" data-a="phxpick" data-r="">Huỷ</button></div><div class="small muted">⭐ đúng sở trường: xét việc dày hơn.</div>`;}
+      if(nx)h+=`<div class="small phx-nx">Lên cấp ${lv+1} · <b>${esc(nx.n)}</b> cần:</div><ul class="phx-g">${nx.g.map(phxGoalHtml).join('')}</ul>`;else h+=`<div class="small phx-nx">🏆 Đã đạt mức cao nhất. Giữ người phụ trách để cả làng còn được thưởng.</div>`;
+      const lg=s.log.filter(x=>x.r===R.id).slice(0,3);if(lg.length)h+=`<div class="phx-log">${lg.map(x=>`<div class="small">📜 Ngày ${x.d}, ${x.h} giờ: ${esc(x.m)}</div>`).join('')}</div>`;else if(f)h+=`<div class="phx-log small muted">📜 ${esc(f.n)} đang xem xét việc của mảng này…</div>`;
+      h+='</div>';}
+    return h+'</div>';}catch(e){console.warn('bảng phụ trách',e);return '';}}
+{const _dh=danHtml;danHtml=function(){const h=_dh.apply(this,arguments);try{return phxHtml()+h;}catch(e){return h;}};}
+document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-a="phxpick"],[data-a="phxset"],[data-a="phxoff"]');if(!b||!S)return;e.stopImmediatePropagation();const s=phxS(),rid=b.dataset.r,R=PHX_R.find(x=>x.id===rid);
+  if(b.dataset.a==='phxpick'){G.phxPick=rid||null;}
+  else if(b.dataset.a==='phxset'&&R){const f=(S.folk||[])[+b.dataset.i];if(f&&!f.cap){const u=phxUid(f);for(const o of PHX_R)if(o.id!==rid&&s.r[o.id]&&s.r[o.id].u===u)s.r[o.id].u=0;s.r[rid]=Object.assign(s.r[rid]||{},{u,w:''});G.phxPick=null;PHX.next[rid]=performance.now()+4000;phxLog(rid,`${f.n} nhận làm ${R.ti.toLowerCase()}.`);try{uiToast(`${R.ic} ${f.n} làm ${R.ti.toLowerCase()}: sẽ tự lo phát triển ${R.n.toLowerCase()} khi bạn đóng bảng.`,'good');}catch(er){}}}
+  else if(b.dataset.a==='phxoff'&&R){const e2=s.r[rid];if(e2&&e2.u){const f=phxFolk(e2.u);phxLog(rid,`${f?f.n:'Người phụ trách'} thôi làm ${R.ti.toLowerCase()}.`);e2.u=0;}}
+  try{sfx('pick');}catch(er){}save();uiOpenRefresh();},true);
+(function(){try{const st=document.createElement('style');st.textContent=`.phx-box{margin:4px 0 12px;padding:10px;border-radius:14px;background:rgba(255,210,122,.07);border:1px solid rgba(255,210,122,.28)}
+.phx-hd b{display:block;font-size:15.5px;margin-bottom:2px}.phx-c{margin-top:9px;padding:9px 10px;border-radius:12px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.08)}
+.phx-t{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.phx-ic{font-size:20px}.phx-lv{margin-left:auto;font-size:12.5px;color:#ffd27a;font-weight:700}
+.phx-bar{display:flex;gap:4px;margin:6px 0}.phx-bar i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.12)}.phx-bar i.on{background:linear-gradient(90deg,#f2c55a,#ff9a3a)}
+.phx-who{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.phx-btns{margin-left:auto;display:flex;gap:6px}.phx-pick{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 3px}
+.phx-fx{color:#bfe8a0;margin-top:3px}.phx-nx{margin-top:6px;opacity:.9}.phx-g{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:2px 10px}.phx-g li{font-size:13px}.phx-g li.ok{opacity:.65}
+.phx-log{margin-top:6px;padding-top:5px;border-top:1px dashed rgba(255,255,255,.12)}.phx-log div{margin:1px 0}`;document.head.appendChild(st);}catch(e){}})();
 bootHot();
 </script>
 <script>/*PWA-UI*/(function(){

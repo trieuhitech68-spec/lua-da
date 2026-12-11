@@ -21,6 +21,8 @@ bash tools/kiem-tra/chay-het.sh
 | 50 | `ban-do.js` (`DL=1`: đại lục) | Bản đồ tỉnh phóng ×28, đại lục ×220, có ảnh chi tiết theo độ nét màn hình; truyền thư mục để chụp ảnh từng mức phóng. |
 | 51 | `luu-nen.js` | Trình duyệt xoá ngăn lưu chính nhưng còn bản ghi nền: bấm Chơi phải lấy bản ghi nền, không tải đè bản cũ trên máy chủ. |
 | 52 | `qua-tinh.js` (`MAXBLOCK=ms`) | Đại lục: vòng tường đè ranh giới tỉnh, ruộng và thuyền sát ranh giới, cây trồng cất trong tỉnh khác (bản lưu cũ). Đi bộ qua: không bị dời chỗ, tường còn và vẫn chặn, ruộng / thuyền không mất, không tải lại trang; dữ liệu luồng phụ tính sẵn (luongphu.js) giống hệt tự tính; in khoảng đứng hình dài nhất. |
+| 53 | `dai-luc-lien.js` | Đại lục liền một khối: qua ranh giới vùng nạp **không** hiện biển "Đang tới Tỉnh…", bảng nhân vật / bản đồ không ghi tên tỉnh, không vẽ lưới tỉnh; làng vùng bên giữ đúng tên sau khi sang; cắm cờ được ở chỗ xa trên bản đồ. |
+| 54 | `phu-trach.js [thư mục ảnh]` | Người phụ trách (`src/phutrach.js`): giao người bằng nút trên bảng Dân làng (màn điện thoại, không tràn ngang, tù binh chưa quy phục không được chọn); Ruộng đồng / Nhà cửa / Quân đội tự cắm mốc, đưa người rảnh vào việc, lên đủ 5 cấp không cắm trùng; thưởng ×1,3 cây trồng, ×1,3 công trường, ×1,25 sức đánh của lính, bỏ người thì hết; lưu - mở lại; chạy thật: trưởng ruộng cắm mốc luống, tự giao thợ xây, thợ xây dựng xong. |
 | – | `dong-tac.js <tên> "<dáng:công cụ,...>"` | Chụp bảng từng pha của các động tác để soát bằng mắt (ví dụ `h3chop2:axe,h3gather2`). |
 
 Quy ước khi thêm thứ mới:
