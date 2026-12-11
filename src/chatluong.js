@@ -44,3 +44,12 @@ function clBadge(el,s){if(!el||!s||s.q==null||s.q===1)return;el.insertAdjacentHT
 {const _ch=craftHtml;craftHtml=function(){const h=_ch.apply(this,arguments);try{const o=clOdds('craft');
   return `<div class="clbar">🎯 Tay nghề làm công cụ, áo: Khéo ★ ${Math.round(o.kheo)}% · Tinh xảo ★★ ${Math.round(o.tinh)}%${o.tho>0?` · Thô ▫ ${Math.round(o.tho)}%`:''}${S.buff&&S.buff.rested>TNOW()?' <span class="muted">(đang Khỏe khoắn)</span>':''}</div>`+h;}catch(e){return h;}};}
 (function(){const c=document.createElement('style');c.textContent=`.clq{position:absolute;left:2px;top:1px;font-size:10px;line-height:1;font-style:normal;pointer-events:none;text-shadow:0 0 2px #000}.clq.q0{color:#bbb}.clq.q2{color:#ffd65a}.clq.q3{color:#ffb02e}.clbar{font-size:12px;padding:6px 8px;margin:0 0 6px;border-radius:8px;background:rgba(255,214,90,.1);border:1px solid rgba(255,214,90,.25)}`;document.head.appendChild(c);})();
+/* chợ phiên: đồ có loại bán theo giá loại (Thô 0,7 · Thường 1 · Khéo 1,5 · Tinh xảo 2 lần); bán món loại thấp nhất trước, giữ lại đồ tốt */
+const CL_PRICE=[0.7,1,1.5,2];
+function clSellQ(id){let q=9;for(const s of S.inv)if(s&&s.id===id){const v=s.q??1;if(v<q)q=v;}return q===9?null:q;}
+function clSellP(id){const L=m2Lot(id),q=clSellQ(id);if(q==null||!L.p)return null;return {q,p:Math.max(1,Math.round(L.p*CL_PRICE[q]))};}
+if(typeof m2VSell==='function'){const _vs=m2VSell;m2VSell=function(id){try{if(!clOk(id)||!m2AtVillage()||(S.age||0)<3)return _vs.apply(this,arguments);const L=m2Lot(id);if(L.n!==1||!L.p)return _vs.apply(this,arguments);
+  const sp=clSellP(id);if(!sp)return;const i=S.inv.findIndex(s=>s&&s.id===id&&(s.q??1)===sp.q);if(i<0)return;S.inv[i]=null;equip(selTool());m2Give({cowrie:sp.p},'Bán ở chợ'+(sp.q!==1?' ('+CL_N[sp.q]+')':''));cnt('cnt','trade');sfx('pick');save();uiOpenRefresh();}catch(e){console.warn('bán theo loại',e);}};}
+if(typeof m2MktHtml==='function'){const _mh=m2MktHtml;m2MktHtml=function(){let h=_mh.apply(this,arguments);try{if(!/data-a="m2vs"/.test(h))return h;
+  h=h.replace(/(data-a="m2vs" data-i="([a-zA-Z0-9_]+)"[^>]*>)→ 🐚 (\d+)/g,(all,pre,id,p)=>{if(!clOk(id))return all;const sp=clSellP(id);if(!sp)return all;return `${pre}${sp.q!==1?(sp.q===0?'▫ ':CL_IC[sp.q]+' '):''}→ 🐚 ${sp.p}`;});
+  h=h.replace('<h3>Bán</h3>','<h3>Bán</h3><p class="small muted">Đồ Khéo ★ bán được gấp rưỡi, Tinh xảo ★★ gấp đôi, đồ Thô ▫ chỉ 7 phần. Bán món loại thấp nhất trước, đồ tốt giữ lại.</p>');}catch(e){}return h;};}

@@ -287,7 +287,7 @@ if(typeof window!=='undefined'&&typeof baseH==='function'){
       if(DL.mv.z>=40&&typeof mapResDraw==='function')mapResDraw(c,X,Z,k,DL.ox,DL.oz,V.x0,V.z0,V.x0+V.span,V.z0+V.span);
       if(DL.mv.z>=14&&typeof mapBuildsDraw==='function')mapBuildsDraw(c,X,Z,k,DL.ox,DL.oz,V.x0,V.z0,V.x0+V.span,V.z0+V.span);
       else if(DL.mv.z>=6){c.fillStyle='#7a2e12';for(const b of S.builds||[]){const d=pieceDef(b.k);if(!d||d.kind==='edge'||d.kind==='roof'||d.kind==='corner')continue;const a=X(b.x+DL.ox),z=Z(b.z+DL.oz);if(a<0||z<0||a>W||z>W)continue;c.fillRect(a-1.5,z-1.5,3,3);}}
-      if(G.village)ico('🛖',G.village.x+DL.ox,G.village.z+DL.oz);if(G.camp)ico('⚔️',G.camp.x+DL.ox,G.camp.z+DL.oz,13);if(S.mark)ico('📍',S.mark.x+DL.ox,S.mark.z+DL.oz);
+      if(G.village)ico('🛖',G.village.x+DL.ox,G.village.z+DL.oz);if(G.camp)ico('⚔️',G.camp.x+DL.ox,G.camp.z+DL.oz,13);if(S.mark)ico('📍',S.mark.x+DL.ox,S.mark.z+DL.oz);try{if(typeof kbMapDraw==='function')kbMapDraw(c,X,Z,V,W);}catch(e){}
       try{for(const m of S.mounts||[])if(m.x!=null&&G.mnt!==m&&(m.land||'c')===(S.land||'c'))ico(m.k==='elephant'?'🐘':'🐎',m.x+DL.ox,m.z+DL.oz,13);}catch(e){}
       if(S.dlSafe)ico('🏠',S.dlSafe.x,S.dlSafe.z);
       const px=X(P.x+DL.ox),pz=Z(P.z+DL.oz);c.fillStyle='#fff';c.strokeStyle='#000';c.lineWidth=1.5;c.beginPath();c.arc(px,pz,4.5,0,7);c.fill();c.stroke();c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();c.moveTo(px,pz);c.lineTo(px+Math.sin(P.ry||0)*11,pz+Math.cos(P.ry||0)*11);c.stroke();

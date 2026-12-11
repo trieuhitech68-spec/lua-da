@@ -226,7 +226,7 @@ const AUJ={
   trade(j){if(j.cf)return aqFail(j.cf);if(j.st==='done')return AQ_DONE;const L=(G.npcs||[]).filter(n=>n.o&&n.o.visible);if(!L.length){if(G.vfire)return aqGoto(j,G.vfire.x,G.vfire.z,120,'Tới làng bên',{far:1});return aqFail('Chưa thấy làng nào.');}
     let n=null,bd=1e9;for(const q of L){const d=aqD(q.x,q.z);if(d<bd){bd=d;n=q;}}const T=TRADES[n.def.role]||[];
     let i=T.findIndex(t=>canPay(t[0]));if(i<0){const ez=T.findIndex(t=>Object.keys(t[0]).every(k=>aqSrc(k).length&&aqSrc(k).some(s=>!RT[s].tool||hasTool(RT[s].tool))));if(ez<0)return aqFail('Không có món nào đủ để đổi.');aqPush({k:'getAll',cost:T[ez][0],lab:'Gom đồ đem đổi'},j);return AQ_RUN;}
-    j.lab='Đổi đồ với '+n.def.n;if(bd>REACH+6)return aqGoto(j,n.x,n.z,REACH,j.lab,{far:1});G.npcCur=n;const c0=gC('cnt:trade');npcAction('trade',i);if(gC('cnt:trade')>c0){uiToast('🤝 Đổi xong với '+n.def.n+'.','good');j.st='done';return AQ_RUN;}return aqFail('Không đổi được.');},
+    j.lab='Đổi đồ với '+n.def.n;/* người làng hay đứng trong sân, sau hàng rào: đứng cách vài bước vẫn nói chuyện được, khỏi cố chen vào sát */if(bd>REACH+22)return aqGoto(j,n.x,n.z,REACH+14,j.lab,{far:1});G.npcCur=n;const c0=gC('cnt:trade');npcAction('trade',i);if(gC('cnt:trade')>c0){uiToast('🤝 Đổi xong với '+n.def.n+'.','good');j.st='done';return AQ_RUN;}return aqFail('Không đổi được.');},
   hunt(j){if(j.cf){const m=j.cf;j.cf=null;if(j.a)j.skip.add(j.a);j.a=null;if(++j.miss>4)return aqFail(m);}if(j.until())return AQ_DONE;j.skip=j.skip||new Set();
     if(j.st==='wait'){if(aqBusy()&&G.t-j.t0<20)return AQ_RUN;j.st=null;}
     const ok=a=>a.alive&&!a.tame&&!j.skip.has(a)&&ANIMALS[a.kind]&&(ANIMALS[a.kind].aggro==='never'||a._h3down)&&!(S.pets||[]).includes(a)&&!aqDangerAt(a.x,a.z);

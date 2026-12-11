@@ -148,4 +148,6 @@ echo "54. Người phụ trách: giao qua bảng Dân làng, ba mảng ruộng -
 OUT=$(timeout 1200 node phu-trach.js 2>&1); echo "$OUT" | grep -q "^PT-DAT" && ok "người phụ trách: $(echo "$OUT" | grep -o 'sáu mảng.*')" || bad "người phụ trách: $(echo "$OUT" | tail -1 | cut -c1-700)"
 echo "55. Chất lượng đồ theo tay nghề (làm rìu thật ra Tinh xảo / Thô, độ mòn, tốc độ vung, áo ấm, cất rương giữ độ bền) và Tổ ấm (điểm quanh giường, ngủ khỏe lâu hơn, khách lỡ đường xin ở)"
 OUT=$(timeout 900 node chat-luong-to-am.js 2>&1); echo "$OUT" | grep -q "^CL-DAT" && ok "$(echo "$OUT" | grep -o 'chất lượng đồ.*')" || bad "chất lượng đồ, tổ ấm: $(echo "$OUT" | tail -1 | cut -c1-700)"
+echo "56. Bản đồ kho báu (mảnh đầu từ già làng, nút 📜 không đè bản đồ nhỏ, dẫn đường, đào sai báo nóng/lạnh, đào trúng được đồ, dời vùng vẫn đúng chỗ) và chợ phiên bán theo loại đồ"
+OUT=$(timeout 900 node kho-bau.js 2>&1); echo "$OUT" | grep -q "^KB-DAT" && ok "$(echo "$OUT" | grep -o 'kho báu:.*')" || bad "kho báu: $(echo "$OUT" | tail -1 | cut -c1-700)"
 echo; [ $FAIL = 0 ] && echo "TẤT CẢ ĐẠT" || echo "CÓ BƯỚC HỎNG: sửa xong mới đẩy lên"; exit $FAIL
