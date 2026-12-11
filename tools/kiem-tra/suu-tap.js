@@ -38,7 +38,7 @@ o.tq=await p.evaluate(async()=>{S.folk=[];const beds=[];for(let i=0;i<3;i++){con
 if(!(o.tq.cells===6&&o.tq.first&&o.tq.warnIdle&&o.tq.warnBed&&o.tq.warnFood&&o.tq.dan))bad.push('thẻ tổng quan sai: '+JSON.stringify(o.tq));if(!(o.tq.fold===0&&o.tq.tqc===1&&o.tq.ov<=2))bad.push('thu gọn / tràn ngang sai: '+JSON.stringify(o.tq));
 // 4. lưu - mở lại
 await p.evaluate(()=>save());await p.reload({timeout:180000,waitUntil:'domcontentloaded'});for(let i=0;i<120;i++){const ok=await p.evaluate(()=>typeof G==='object'&&G.on&&typeof P==='object'&&P.model&&typeof S==='object'&&!!S).catch(()=>false);if(ok)break;await click('Tiếp tục');await p.waitForTimeout(1500);}await p.waitForTimeout(3000);
-o.load=await p.evaluate(()=>({all:S.sut?sutDone():-1,tqc:S.tqc}));if(o.load.all!==5)bad.push('lưu - mở lại mất bộ sưu tập: '+JSON.stringify(o.load));
+o.load=await p.evaluate(async()=>{const _t=Date.now();while(!(typeof S==='object'&&S&&typeof G==='object'&&G.on)&&Date.now()-_t<120000)await new Promise(r=>setTimeout(r,250));return {all:S.sut?sutDone():-1,tqc:S.tqc};});if(o.load.all!==5)bad.push('lưu - mở lại mất bộ sưu tập: '+JSON.stringify(o.load));
 const errs=logs.filter(l=>l.startsWith('ERR'));if(errs.length)bad.push('lỗi trang: '+errs.slice(0,3).join(' | '));
 console.log(JSON.stringify(o).slice(0,1500));
 console.log(bad.length?'ST-HONG '+bad.join(' ; '):`ST-DAT bộ sưu tập: bày 5 món bằng nút, đủ bộ có danh hiệu, Tổ ấm ${o.set.ta0}→${o.set.ta1}, đủ 5 bộ thể lực +${o.set.ms} · thợ làng cấp 6 làm được đồ Tinh xảo · thẻ tổng quan 6 ô, báo đủ 3 việc vướng, thu gọn được`);

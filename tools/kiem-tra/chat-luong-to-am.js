@@ -76,7 +76,7 @@ if(SHOT){try{await p.evaluate(()=>{const pn=document.querySelector('#panel');if(
 // 7. lưu - mở lại
 o.save=await p.evaluate(()=>{S.inv[0]={id:'axe',n:1,d:77,q:3};S.cq={body:2};S.wear.body='coat';save();return 1;});
 await p.reload({timeout:180000,waitUntil:'domcontentloaded'});for(let i=0;i<120;i++){const ok=await p.evaluate(()=>typeof G==='object'&&G.on&&typeof P==='object'&&P.model&&typeof S==='object'&&!!S).catch(()=>false);if(ok)break;await click('Tiếp tục');await p.waitForTimeout(1500);}await p.waitForTimeout(2000);
-o.load=await p.evaluate(()=>{const a=S.inv.find(s=>s&&s.id==='axe'&&s.d===77);return {q:a&&a.q,cq:S.cq&&S.cq.body,ta:!!S.ta};});
+o.load=await p.evaluate(async()=>{const _t=Date.now();while(!(typeof S==='object'&&S&&typeof G==='object'&&G.on)&&Date.now()-_t<120000)await new Promise(r=>setTimeout(r,250));const a=S.inv.find(s=>s&&s.id==='axe'&&s.d===77);return {q:a&&a.q,cq:S.cq&&S.cq.body,ta:!!S.ta};});
 if(!(o.load.q===3&&o.load.cq===2&&o.load.ta))bad.push('lưu - mở lại mất: '+JSON.stringify(o.load));
 const errs=logs.filter(l=>l.startsWith('ERR'));if(errs.length)bad.push('lỗi trang: '+errs.slice(0,3).join(' | '));
 console.log(JSON.stringify(o).slice(0,1800));

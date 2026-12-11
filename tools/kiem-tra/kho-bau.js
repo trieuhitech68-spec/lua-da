@@ -50,7 +50,7 @@ if(!(o.mkt.first===o.mkt.p&&o.mkt.leftQ===3&&o.mkt.second===o.mkt.p*2&&o.mkt.btn
 // 7. lưu - mở lại
 await p.evaluate(()=>{S.kb.day=-9;kbGive('Thử lưu',true);save();});const nb=await p.evaluate(()=>S.kb.m.filter(m=>!m.dug).length);
 await p.reload({timeout:180000,waitUntil:'domcontentloaded'});for(let i=0;i<120;i++){const ok=await p.evaluate(()=>typeof G==='object'&&G.on&&typeof P==='object'&&P.model&&typeof S==='object'&&!!S).catch(()=>false);if(ok)break;await click('Tiếp tục');await W(1500);}await W(4000);
-o.load=await p.evaluate(()=>({n:S.kb?S.kb.m.filter(m=>!m.dug).length:-1,dug:S.kb?S.kb.n:-1,chip:!!document.getElementById('kbchip')}));
+o.load=await p.evaluate(async()=>{const _t=Date.now();while(!(typeof S==='object'&&S&&typeof G==='object'&&G.on)&&Date.now()-_t<120000)await new Promise(r=>setTimeout(r,250));return {n:S.kb?S.kb.m.filter(m=>!m.dug).length:-1,dug:S.kb?S.kb.n:-1,chip:!!document.getElementById('kbchip')};});
 if(!(o.load.n===nb&&o.load.dug===1&&o.load.chip))bad.push('lưu - mở lại mất: '+JSON.stringify(o.load)+' trước '+nb);
 const errs=logs.filter(l=>l.startsWith('ERR'));if(errs.length)bad.push('lỗi trang: '+errs.slice(0,3).join(' | '));
 console.log(JSON.stringify(o).slice(0,1600));

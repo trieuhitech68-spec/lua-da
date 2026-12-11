@@ -12,10 +12,10 @@ const bad=[];const o={};const W=ms=>p.waitForTimeout(ms);
 o.none=await p.evaluate(async()=>{window._fest=null;const _f=l4FestNow;l4FestNow=function(){return window._fest===undefined?_f():window._fest;};await new Promise(r=>setTimeout(r,2400));return !!document.getElementById('lhchip');});
 if(o.none)bad.push('ngày thường vẫn có nút 🎪');
 // Hội xuân: ném còn
-o.con=await p.evaluate(async()=>{window._fest={k:'xuan',n:'Hội xuân'};kbGive('x',true);kbChip();await new Promise(r=>setTimeout(r,2400));const ch=document.getElementById('lhchip');if(!ch)return {chip:0};
+o.con=await p.evaluate(async()=>{const until=async(f,ms=15000)=>{const t=Date.now();while(Date.now()-t<ms){const v=f();if(v)return v;await new Promise(r=>setTimeout(r,100));}return null;};window._fest={k:'xuan',n:'Hội xuân'};kbGive('x',true);kbChip();await new Promise(r=>setTimeout(r,2400));const ch=await until(()=>document.getElementById('lhchip'));if(!ch)return {chip:0};
   const box=e=>e.getBoundingClientRect();const lap=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;const mi=document.getElementById('mini'),kb=document.getElementById('kbchip');const ov=[mi&&lap(box(ch),box(mi)),kb&&lap(box(ch),box(kb))];
-  ch.click();await new Promise(r=>setTimeout(r,300));const menu=document.getElementById('lhbox');const rows=menu?menu.querySelectorAll('.lh-r').length:0;const name=menu?menu.innerText:'';
-  menu.querySelector('[data-a="lhplay"][data-k="con"]').click();await new Promise(r=>setTimeout(r,300));const lb=box(document.getElementById('lhbox'));
+  ch.click();const menu=await until(()=>{const m=document.getElementById('lhbox');return m&&m.querySelector('[data-a="lhplay"][data-k="con"]')?m:null;});const rows=menu?menu.querySelectorAll('.lh-r').length:0;const name=menu?menu.innerText:'';
+  if(!menu)return {chip:1,menu:0};menu.querySelector('[data-a="lhplay"][data-k="con"]').click();await until(()=>document.querySelector('[data-a="lhhit"]'));const lb=box(document.getElementById('lhbox'));
   const c0=invCount('cowrie'),f0=invCount('featherCrown');document.querySelector('[data-a="lhhit"]').click();const afterBtn=LH.i;await new Promise(r=>setTimeout(r,420));
   LH.i=0;LH.hit=0;LH.log=[];for(let i=0;i<5;i++){lhHit(0);await new Promise(r=>setTimeout(r,380));}const res=document.getElementById('lhbox').innerText;
   return {chip:1,ov,rows,con:/Ném còn/.test(name),afterBtn,res:res.slice(0,80),cw:invCount('cowrie')-c0,crown:invCount('featherCrown')-f0,played:lhPlayed('con'),fit:lb.left>=0&&lb.right<=innerWidth+1&&lb.top>=0};});
@@ -30,7 +30,7 @@ o.gia=await p.evaluate(async()=>{window._fest={k:'mua',n:'Hội mùa (lễ cơm 
 if(!(o.gia.start&&/8\/10/.test(o.gia.res)&&/Giải nhất/.test(o.gia.res)&&o.gia.seed===6&&o.gia.best===8&&!o.gia.conOpen))bad.push('giã gạo sai: '+JSON.stringify(o.gia));
 // lưu - mở lại
 await p.evaluate(()=>save());await p.reload({timeout:180000,waitUntil:'domcontentloaded'});for(let i=0;i<120;i++){const ok=await p.evaluate(()=>typeof G==='object'&&G.on&&typeof P==='object'&&P.model&&typeof S==='object'&&!!S).catch(()=>false);if(ok)break;await click('Tiếp tục');await W(1500);}await W(3000);
-o.load=await p.evaluate(()=>({con:lhS().best.con,gia:lhPlayed('gia')}));if(!(o.load.con===5&&o.load.gia))bad.push('lưu - mở lại quên: '+JSON.stringify(o.load));
+o.load=await p.evaluate(async()=>{const _t=Date.now();while(!(typeof S==='object'&&S&&typeof G==='object'&&G.on)&&Date.now()-_t<120000)await new Promise(r=>setTimeout(r,250));return {con:lhS().best.con,gia:lhPlayed('gia')};});if(!(o.load.con===5&&o.load.gia))bad.push('lưu - mở lại quên: '+JSON.stringify(o.load));
 const errs=logs.filter(l=>l.startsWith('ERR'));if(errs.length)bad.push('lỗi trang: '+errs.slice(0,3).join(' | '));
 console.log(JSON.stringify(o).slice(0,1400));
 console.log(bad.length?'TH-HONG '+bad.join(' ; '):`TH-DAT trò chơi ngày hội: nút 🎪 chỉ hiện ngày hội, không đè; ném còn 5/5 giải nhất (+${o.con.cw} vỏ ốc, mũ lông chim); giã gạo 8/10 giải nhất; mỗi ngày một lần`);
