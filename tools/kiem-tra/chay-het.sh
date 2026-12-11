@@ -146,4 +146,6 @@ echo "53. Đại lục liền một khối: qua ranh giới không hiện biển
 OUT=$(timeout 600 node dai-luc-lien.js 2>&1); echo "$OUT" | grep -q "^DLL-DAT" && ok "đại lục liền một khối" || bad "đại lục liền: $(echo "$OUT" | tail -1 | cut -c1-600)"
 echo "54. Người phụ trách: giao qua bảng Dân làng, ba mảng ruộng - nhà cửa - quân tự cắm mốc, đưa người vào việc, lên cấp 5 không cắm trùng, thưởng đúng, lưu - mở lại; chạy thật thợ xây dựng xong"
 OUT=$(timeout 1200 node phu-trach.js 2>&1); echo "$OUT" | grep -q "^PT-DAT" && ok "người phụ trách: $(echo "$OUT" | grep -o 'sáu mảng.*')" || bad "người phụ trách: $(echo "$OUT" | tail -1 | cut -c1-700)"
+echo "55. Chất lượng đồ theo tay nghề (làm rìu thật ra Tinh xảo / Thô, độ mòn, tốc độ vung, áo ấm, cất rương giữ độ bền) và Tổ ấm (điểm quanh giường, ngủ khỏe lâu hơn, khách lỡ đường xin ở)"
+OUT=$(timeout 900 node chat-luong-to-am.js 2>&1); echo "$OUT" | grep -q "^CL-DAT" && ok "$(echo "$OUT" | grep -o 'chất lượng đồ.*')" || bad "chất lượng đồ, tổ ấm: $(echo "$OUT" | tail -1 | cut -c1-700)"
 echo; [ $FAIL = 0 ] && echo "TẤT CẢ ĐẠT" || echo "CÓ BƯỚC HỎNG: sửa xong mới đẩy lên"; exit $FAIL
