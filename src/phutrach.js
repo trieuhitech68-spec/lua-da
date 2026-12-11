@@ -164,7 +164,7 @@ setInterval(()=>{try{if(typeof VTH==='object'&&S)VTH.MAX=24+6*phxBonus('kho');}c
 {const _ph=petsHourly;petsHourly=function(gh){return _ph.call(this,gh*(1+0.06*phxBonus('nuoi')));};}
 /* ---------- BẢNG ---------- */
 function phxGoalHtml(g){const h=phxHave(g),ok=h>=g.n;return `<li class="${ok?'ok':''}">${ok?'✅':'⬜'} ${esc(g.t)} <span class="muted">${g.ty==='h'?'cấp '+Math.max(0,h)+'/'+g.n:g.ty==='bed'?(h>=0?'dư '+h:'thiếu '+(-h))+'/'+g.n:Math.max(0,h)+'/'+g.n}</span></li>`;}
-function phxHtml(){try{const s=phxS(),L=S.folk||[];let h=`<div class="phx-box"><div class="phx-hd"><b>🏛️ Người phụ trách</b><span class="small muted">Giao mỗi mảng cho một người: họ tự chọn chỗ cắm mốc công trình, đưa người rảnh vào việc, mở rộng dần tới cấp ${PHX_MAX}.</span></div>`;
+function phxHtml(){try{const s=phxS(),L=S.folk||[];if(!L.some(f=>!f.cap&&!f.kid)&&!Object.values(s.r||{}).some(x=>x&&x.u!=null))return `<div class="phx-box"><div class="phx-hd"><b>🏛️ Người phụ trách</b></div><p class="small muted">Khi có người theo về ở, bạn giao được 6 mảng cho họ lo: 🌾 ruộng đồng, 🏠 nhà cửa, ⚔️ quân đội, 📦 kho, 🍲 lương thực, 🐄 chăn nuôi. Mỗi người tự mở rộng mảng của mình tới cấp 5.</p></div>`;let h=`<div class="phx-box"><div class="phx-hd"><b>🏛️ Người phụ trách</b><span class="small muted">Giao mỗi mảng cho một người: họ tự chọn chỗ cắm mốc công trình, đưa người rảnh vào việc, mở rộng dần tới cấp ${PHX_MAX}.</span></div>`;
     if(!L.some(f=>!f.cap))h+=`<p class="small muted">Làng chưa có ai (hoặc chỉ có tù binh chưa quy phục). Nhận người vào làng rồi quay lại giao việc phụ trách.</p>`;
     for(const R of PHX_R){const e=s.r[R.id]||{},f=phxWho(R.id),lv=phxLv(R),nx=R.L[lv];
       const open=G.phxOpen===R.id||G.phxPick===R.id,lg0=s.log.find(x=>x.r===R.id);

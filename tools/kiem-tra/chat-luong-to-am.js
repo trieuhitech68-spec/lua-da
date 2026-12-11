@@ -11,6 +11,18 @@ const click=async t=>{await p.evaluate(t=>{const b=[...document.querySelectorAll
 await click('Tạo nhân vật mới');await click('Bắt đầu');await p.waitForFunction(()=>typeof G==='object'&&G.on&&P.model,null,{timeout:300000});await p.waitForTimeout(2500);
 await p.evaluate(()=>{const n=()=>{};const fix=()=>{try{G.R.render=n;if(K3.fx)K3.fx.render=n;}catch(e){}};fix();setInterval(fix,50);});
 const bad=[];const o={};
+// 0. Sắp nghĩ ra (src/saphoc.js): người mới mở Chế tạo thấy công thức gần mở khoá kèm còn thiếu gì; bấm Theo dõi; thấy đủ nguyên liệu thì học được và báo riêng
+o.sph=await p.evaluate(async()=>{uiOpen('craft',{});await new Promise(r=>setTimeout(r,700));const rows=[...document.querySelectorAll('.sph-r')];if(!rows.length)return {rows:0};
+  const btn=rows[0].querySelector('[data-a="sphpin"]');const id=btn.dataset.id;btn.click();await new Promise(r=>setTimeout(r,500));const pinned=!!(S.sph&&S.sph[id]);
+  const R=RECIPES.find(x=>x.id===id);const miss=sphMiss(R);let toast='';const _t=uiToast;uiToast=function(m){if(/theo dõi/.test(m))toast=m;return _t.apply(this,arguments);};
+  for(const x of miss){if(x.t==='seen')invAdd(x.k,1);if(x.t==='lv')addXp(x.k,12*(R.lv[x.k]+1)**2);}unlockCheck();uiToast=_t;const pn=document.querySelector('#panel');
+  const txt=rows.map(r=>r.innerText.replace(/\s+/g,' ').slice(0,80));try{uiClose();}catch(e){}return {rows:rows.length,txt,id,pinned,known:!!S.known['r:'+id],toast,left:!!(S.sph&&S.sph[id]),ov:pn?pn.scrollWidth-pn.clientWidth:0};});
+if(!(o.sph.rows>=2&&o.sph.pinned&&o.sph.known&&o.sph.toast&&!o.sph.left&&o.sph.txt.every(t=>/Còn thiếu/.test(t))))bad.push('sắp nghĩ ra sai: '+JSON.stringify(o.sph));if(o.sph.ov>2)bad.push('bảng chế tạo tràn ngang '+o.sph.ov);
+// 0b. bảng Dân làng khi chưa có ai: thẻ người phụ trách thu gọn một dòng
+o.phx0=await p.evaluate(async()=>{const f=S.folk;S.folk=[];uiOpen('dan',{});await new Promise(r=>setTimeout(r,600));const n=document.querySelectorAll('.phx-c').length,box=!!document.querySelector('.phx-box');try{uiClose();}catch(e){}S.folk=f;return {n,box};});
+if(!(o.phx0.box&&o.phx0.n===0))bad.push('Dân làng trống vẫn hiện 6 thẻ phụ trách: '+JSON.stringify(o.phx0));
+// 0c. bản đồ không còn chữ tỉnh
+o.map=await p.evaluate(async()=>{uiOpen('map',{});await new Promise(r=>setTimeout(r,900));const t=(document.querySelector('#panel')||document.body).innerText;try{uiClose();}catch(e){}return /tỉnh/i.test(t);});if(o.map)bad.push('bản đồ còn chữ tỉnh');
 // 1. làm rìu thật: may rủi tốt -> Tinh xảo, may rủi xấu -> Thô
 o.craft=await p.evaluate(async()=>{const r=RECIPES.find(x=>x.id==='axe');S.known['r:axe']=1;G.instant=false;for(let i=0;i<S.inv.length;i++)S.inv[i]=null;S.buff=S.buff||{};S.buff.rested=0;
   const give=()=>{for(const k in r.in)invAdd(k,r.in[k]);};const runOne=async(rv)=>{give();const _r=Math.random;Math.random=()=>rv;try{workStart(r,1);let n=0;while(G.work&&n++<4000)workTick(0.25);}finally{Math.random=_r;}};
@@ -68,5 +80,5 @@ o.load=await p.evaluate(()=>{const a=S.inv.find(s=>s&&s.id==='axe'&&s.d===77);re
 if(!(o.load.q===3&&o.load.cq===2&&o.load.ta))bad.push('lưu - mở lại mất: '+JSON.stringify(o.load));
 const errs=logs.filter(l=>l.startsWith('ERR'));if(errs.length)bad.push('lỗi trang: '+errs.slice(0,3).join(' | '));
 console.log(JSON.stringify(o).slice(0,1800));
-console.log(bad.length?'CL-HONG '+bad.join(' ; '):`CL-DAT chất lượng đồ (rìu làm thật ra ${o.craft.axes.length} loại, tay nghề cao hết đồ thô, giáo tinh xảo mòn ${o.wear.res[3]}% so với ${o.wear.res[1]}%, áo khéo ấm hơn, cất rương giữ độ bền) · tổ ấm ${o.home.s0}→${o.home.pts} điểm, ngủ báo đúng, khách xin ở, lưu mở lại còn`);
+console.log(bad.length?'CL-HONG '+bad.join(' ; '):`CL-DAT sắp nghĩ ra ${o.sph.rows} món, theo dõi báo đúng · chất lượng đồ (rìu làm thật ra ${o.craft.axes.length} loại, tay nghề cao hết đồ thô, giáo tinh xảo mòn ${o.wear.res[3]}% so với ${o.wear.res[1]}%, áo khéo ấm hơn, cất rương giữ độ bền) · tổ ấm ${o.home.s0}→${o.home.pts} điểm, ngủ báo đúng, khách xin ở, lưu mở lại còn`);
 await b.close();})().catch(e=>{console.log('CL-HONG '+e.message);process.exit(1);});
