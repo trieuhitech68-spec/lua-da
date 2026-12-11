@@ -49,7 +49,7 @@ o.mkt=await p.evaluate(()=>{S.age=3;G.village={x:P.x,z:P.z};for(let i=0;i<S.inv.
 if(!(o.mkt.first===o.mkt.p&&o.mkt.leftQ===3&&o.mkt.second===o.mkt.p*2&&o.mkt.btn2&&o.mkt.note))bad.push('chợ bán theo loại sai: '+JSON.stringify(o.mkt));
 // 7. lưu - mở lại
 await p.evaluate(()=>{S.kb.day=-9;kbGive('Thử lưu',true);save();});const nb=await p.evaluate(()=>S.kb.m.filter(m=>!m.dug).length);
-await p.reload({timeout:180000,waitUntil:'domcontentloaded'});await W(5000);await click('Tiếp tục');await p.waitForFunction(()=>typeof G==='object'&&G.on&&P.model,null,{timeout:300000}).catch(()=>{});await W(4000);
+await p.reload({timeout:180000,waitUntil:'domcontentloaded'});for(let i=0;i<120;i++){const ok=await p.evaluate(()=>typeof G==='object'&&G.on&&typeof P==='object'&&P.model&&typeof S==='object'&&!!S).catch(()=>false);if(ok)break;await click('Tiếp tục');await W(1500);}await W(4000);
 o.load=await p.evaluate(()=>({n:S.kb?S.kb.m.filter(m=>!m.dug).length:-1,dug:S.kb?S.kb.n:-1,chip:!!document.getElementById('kbchip')}));
 if(!(o.load.n===nb&&o.load.dug===1&&o.load.chip))bad.push('lưu - mở lại mất: '+JSON.stringify(o.load)+' trước '+nb);
 const errs=logs.filter(l=>l.startsWith('ERR'));if(errs.length)bad.push('lỗi trang: '+errs.slice(0,3).join(' | '));
