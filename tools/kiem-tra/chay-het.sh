@@ -150,4 +150,8 @@ echo "55. Chất lượng đồ theo tay nghề (làm rìu thật ra Tinh xảo 
 OUT=$(timeout 900 node chat-luong-to-am.js 2>&1); echo "$OUT" | grep -q "^CL-DAT" && ok "$(echo "$OUT" | grep -o 'chất lượng đồ.*')" || bad "chất lượng đồ, tổ ấm: $(echo "$OUT" | tail -1 | cut -c1-700)"
 echo "56. Bản đồ kho báu (mảnh đầu từ già làng, nút 📜 không đè bản đồ nhỏ, dẫn đường, đào sai báo nóng/lạnh, đào trúng được đồ, dời vùng vẫn đúng chỗ) và chợ phiên bán theo loại đồ"
 OUT=$(timeout 900 node kho-bau.js 2>&1); echo "$OUT" | grep -q "^KB-DAT" && ok "$(echo "$OUT" | grep -o 'kho báu:.*')" || bad "kho báu: $(echo "$OUT" | tail -1 | cut -c1-700)"
+echo "57. Bộ sưu tập (bày đồ bằng nút, đủ bộ có danh hiệu và điểm Tổ ấm), thợ làng làm đồ có loại, thẻ Hôm nay ở làng (báo vướng, thu gọn)"
+OUT=$(timeout 900 node suu-tap.js 2>&1); echo "$OUT" | grep -q "^ST-DAT" && ok "$(echo "$OUT" | grep -o 'bộ sưu tập:.*')" || bad "bộ sưu tập, tổng quan: $(echo "$OUT" | tail -1 | cut -c1-700)"
+echo "58. Trò chơi ngày hội (nút 🎪 chỉ ngày hội, ném còn, giã gạo, giải nhất, mỗi ngày một lần)"
+OUT=$(timeout 900 node troi-hoi.js 2>&1); echo "$OUT" | grep -q "^TH-DAT" && ok "$(echo "$OUT" | grep -o 'trò chơi ngày hội:.*')" || bad "trò chơi ngày hội: $(echo "$OUT" | tail -1 | cut -c1-700)"
 echo; [ $FAIL = 0 ] && echo "TẤT CẢ ĐẠT" || echo "CÓ BƯỚC HỎNG: sửa xong mới đẩy lên"; exit $FAIL

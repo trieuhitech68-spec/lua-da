@@ -6,9 +6,9 @@
    Toạ độ lưu theo đại lục (cộng S.dl.ox/oz) nên sang vùng khác vẫn đúng. Trạng thái S.kb {m:[{id,gx,gz,cx,cz,lv,t,src,dug}], seq, day, n, first}. */
 const KB_MAX=2,KB_R=160,KB_HIT=46,KB_M=20;/* 20 đơn vị ≈ 1 m */
 const KB_LOOT=[null,
-  [['cowrie',3,6],['shell',2,4],['seedGourd',1,3],['seedFlax',1,3],['flint',2,4],['pot',1,1]],
-  [['cowrie',5,10],['jade',1,2],['pearl',1,1],['polishedAxe',1,1,'q'],['shoulderAxe',1,1,'q'],['salt',2,4]],
-  [['gold',1,3],['jade',2,3],['pearl',1,2],['bronzeAxe',1,1,'q'],['bronzeKnife',1,1,'q'],['bronzeSpear',1,1,'q']]];
+  [['cowrie',3,6],['shell',2,4],['sherd',1,2],['seedGourd',1,3],['seedFlax',1,3],['flint',2,4],['pot',1,1]],
+  [['cowrie',5,10],['jade',1,2],['pearl',1,1],['sherd',1,2],['covat',1,1],['quartz',1,1],['polishedAxe',1,1,'q'],['shoulderAxe',1,1,'q'],['salt',2,4]],
+  [['gold',1,3],['jade',2,3],['pearl',1,2],['covat',1,1],['vongdong',1,1],['andong',1,1],['buaho',1,1],['bronzeAxe',1,1,'q'],['bronzeKnife',1,1,'q'],['bronzeSpear',1,1,'q']]];
 const KB_SRC={trade:0.12,hunt:0.04,fish:0.03,harvest:0.03,foe:0.25,cavebear:0.25,raid:0.2};
 function kbS(){return S.kb||(S.kb={m:[],seq:0,day:-9,n:0,first:0});}
 function kbO(){return S.dl?{x:S.dl.ox||0,z:S.dl.oz||0}:{x:0,z:0};}
