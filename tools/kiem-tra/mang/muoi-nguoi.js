@@ -143,6 +143,8 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     const want=NG.filter(n=>!n.lead&&n.team[0]===ld.team).length;rec(ld.name,'Liên minh','thấy đủ '+want+' đơn xin vào',r.L&&r.L.length===want,r);return r;};
   for(const L of [leadA,leadB,leadC])if(L)await nhan(L);
   await sleep(7000);
+  /* tin "đã nhận vào" đi qua máy chủ giả rồi mới tới máy người xin: máy thử chạy 10 trình duyệt thì có lúc chậm hơn 7 giây, nên chờ thêm (tối đa 25 giây) tới khi mọi người cần vào đã thấy mình trong liên minh */
+  for(let k=0;k<10;k++){let pend=0;for(const pl of NG){const want=muon(pl);if(!want||pl.team==='solo'||/tuchoi/.test(pl.team))continue;const c=await ev(pl,()=>mpMyClan());if(c!==want.uid)pend++;}if(!pend)break;await sleep(2500);}
   for(const pl of NG){const want=muon(pl);if(pl.team==='solo')continue;
     const r=await ev(pl,()=>({clan:mpMyClan(),req:MP.me.req,t:SIM.toasts.filter(t=>/liên minh|gia nhập|chưa nhận/.test(t)).slice(-2)}));
     if(/tuchoi/.test(pl.team))rec(pl.name,'Liên minh','bị từ chối: không vào, hết trạng thái chờ, có báo',!r.clan&&!r.req&&r.t.some(t=>/chưa nhận/.test(t)),r);

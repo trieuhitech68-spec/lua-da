@@ -75,7 +75,7 @@ if(!o.ui.ok)bad.push('bảng Nâng cấp thiếu thẻ Tổ ấm');if(o.ui.ov>2)
 if(SHOT){try{await p.evaluate(()=>{const pn=document.querySelector('#panel');if(pn&&!document.querySelector('.tabox')){pn.insertAdjacentHTML('afterbegin',taHtml());}});await p.screenshot({path:SHOT+'/to-am.png'});}catch(e){}}
 // 7. lưu - mở lại
 o.save=await p.evaluate(()=>{S.inv[0]={id:'axe',n:1,d:77,q:3};S.cq={body:2};S.wear.body='coat';save();return 1;});
-await p.reload();await p.waitForTimeout(5000);await click('Tiếp tục');await p.waitForFunction(()=>typeof G==='object'&&G.on&&P.model,null,{timeout:300000}).catch(()=>{});await p.waitForTimeout(2000);
+await p.reload({timeout:180000,waitUntil:'domcontentloaded'});await p.waitForTimeout(5000);await click('Tiếp tục');await p.waitForFunction(()=>typeof G==='object'&&G.on&&P.model,null,{timeout:300000}).catch(()=>{});await p.waitForTimeout(2000);
 o.load=await p.evaluate(()=>{const a=S.inv.find(s=>s&&s.id==='axe'&&s.d===77);return {q:a&&a.q,cq:S.cq&&S.cq.body,ta:!!S.ta};});
 if(!(o.load.q===3&&o.load.cq===2&&o.load.ta))bad.push('lưu - mở lại mất: '+JSON.stringify(o.load));
 const errs=logs.filter(l=>l.startsWith('ERR'));if(errs.length)bad.push('lỗi trang: '+errs.slice(0,3).join(' | '));

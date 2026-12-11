@@ -29,7 +29,7 @@ o.gia=await p.evaluate(async()=>{window._fest={k:'mua',n:'Hội mùa (lễ cơm 
   const res=document.getElementById('lhbox').innerText;const log=LH.log;lhClose();return {start:1,res:res.slice(0,60),seed:invCount('seedRice')-s0,best:lhS().best.gia,conOpen:lhOpen().includes('con')};});
 if(!(o.gia.start&&/8\/10/.test(o.gia.res)&&/Giải nhất/.test(o.gia.res)&&o.gia.seed===6&&o.gia.best===8&&!o.gia.conOpen))bad.push('giã gạo sai: '+JSON.stringify(o.gia));
 // lưu - mở lại
-await p.evaluate(()=>save());await p.reload();await W(5000);await click('Tiếp tục');await p.waitForFunction(()=>typeof G==='object'&&G.on&&P.model,null,{timeout:300000}).catch(()=>{});await W(3000);
+await p.evaluate(()=>save());await p.reload({timeout:180000,waitUntil:'domcontentloaded'});await W(5000);await click('Tiếp tục');await p.waitForFunction(()=>typeof G==='object'&&G.on&&P.model,null,{timeout:300000}).catch(()=>{});await W(3000);
 o.load=await p.evaluate(()=>({con:lhS().best.con,gia:lhPlayed('gia')}));if(!(o.load.con===5&&o.load.gia))bad.push('lưu - mở lại quên: '+JSON.stringify(o.load));
 const errs=logs.filter(l=>l.startsWith('ERR'));if(errs.length)bad.push('lỗi trang: '+errs.slice(0,3).join(' | '));
 console.log(JSON.stringify(o).slice(0,1400));
