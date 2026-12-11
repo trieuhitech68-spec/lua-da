@@ -2,7 +2,7 @@
 <html lang="vi"><head><meta charset="utf-8"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2a1608">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Lửa Đá">
-<link rel="apple-touch-icon" href="/icons/icon-180.png"><link rel="icon" type="image/png" href="/icons/icon-192.png"><meta name="ld-ver" content="20261211063331">
+<link rel="apple-touch-icon" href="/icons/icon-180.png"><link rel="icon" type="image/png" href="/icons/icon-192.png"><meta name="ld-ver" content="20261211081257">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#160f0a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Lửa Đá: Từ Hai Bàn Tay Trắng</title>
@@ -22841,8 +22841,8 @@ if(typeof window!=='undefined'&&typeof baseH==='function'){
         for(let t=0;t<8;t++){const ang=Math.atan2(an.z-cz,an.x-cx)+t*0.7,nd=850+dlHash(t,an.x|0,an.z|0)*350,nx=cx+Math.cos(ang)*nd,nz=cz+Math.sin(ang)*nd;if(hAt(nx,nz)<2||(an.kind!=='crocodile'&&wdAt(nx,nz)>0))continue;an.x=nx;an.z=nz;an.y=hAt(nx,nz);an.home={x:nx,z:nz};an.tx=nx;an.tz=nz;if(an.o)an.o.position.set(nx,an.y,nz);break;}}}catch(e){}}
 
   /* ---------- MỘT BẢN ĐỒ TỔNG LỚN, PHÓNG TO THU NHỎ ĐƯỢC ----------
-     Bảng Bản đồ trên đại lục chỉ có một bản đồ: cả đại lục, kéo để dời, lăn chuột / chụm hai ngón / nút + − để phóng. Phóng đủ gần thì hiện chi tiết tỉnh đang đứng
-     (sông suối, đường nét địa hình), nhà cửa, làng, trại, cờ, thú cưỡi. Chạm vào bản đồ trong tỉnh đang đứng để cắm cờ dẫn đường.
+     Bảng Bản đồ trên đại lục chỉ có một bản đồ: cả đại lục, kéo để dời, lăn chuột / chụm hai ngón / nút + − để phóng. Phóng đủ gần thì hiện chi tiết vùng quanh bạn
+     (sông suối, đường nét địa hình), nhà cửa, làng, trại, cờ, thú cưỡi. Chạm vào bản đồ để cắm cờ dẫn đường.
      Lúc đang kéo, phóng thì vẽ tạm bằng ảnh vừa có (mượt), dừng tay 0,12 giây mới tính lại nét. */
   DL.mv=null;
   const DL_ZC=[[52,92,84],[30,128,52],[178,160,84],[120,158,64],[156,172,96]];
@@ -22878,8 +22878,8 @@ if(typeof window!=='undefined'&&typeof baseH==='function'){
   function dlMapZoom(f,gx,gz){const v=DL.mv||(DL.mv={z:1,cx:0,cz:0}),nz=Math.max(1,Math.min(220,v.z*f));if(gx!=null){const kk=1-v.z/nz;v.cx+=(gx-v.cx)*kk;v.cz+=(gz-v.cz)*kk;}v.z=nz;dlMapDraw();}
   if(typeof mapHtml==='function'){const _mh=mapHtml;mapHtml=function(){let h=_mh.apply(this,arguments);try{if(DL.on){if(!DL.mv)DL.mv={z:6,cx:P.x+DL.ox,cz:P.z+DL.oz};
         h=`<div class="landbox dl-map"><b>🌏 Đại lục · ${(z=>z.ic+' '+esc(z.n))(dlZoneAt(DL.ox+P.x,DL.oz+P.z))}</b><div class="dl-zl small">❄️ Lạnh phương Bắc · 🌴 Nhiệt đới · 🌾 Thảo nguyên · 🎋 Đồi tre · 🌼 Đồng hoa · 🌳 Ôn hoà</div><div class="dl-mw"><canvas id="dlmap"></canvas><div class="dl-mb"><button class="btn sm" data-a="dlz" data-v="in">＋</button><button class="btn sm" data-a="dlz" data-v="out">−</button><button class="btn sm" data-a="dlz" data-v="me" title="Về chỗ mình">◎</button><button class="btn sm" data-a="dlz" data-v="all" title="Cả đại lục">🌏</button></div></div>
-          <span class="small muted">Kéo để dời, lăn chuột hoặc chụm hai ngón để phóng. Khung vàng: tỉnh đang đứng · chấm trắng: bạn · 🏠 nơi bắt đầu · 🚩 số lãnh thổ · chấm cam: nhà người khác. Chạm vào bản đồ trong tỉnh đang đứng để cắm cờ 📍 dẫn đường.</span></div>
-          <details class="dl-old"><summary>Lãnh địa, tài nguyên và bản đồ chi tiết của tỉnh</summary>${h.replace(/ Cổng sang vùng khác có dấu ⛩️ trên bản đồ: [^<]*/,'')}</details>`;setTimeout(dlMapDraw,60);}}catch(e){}return h;};}
+          <span class="small muted">Kéo để dời, lăn chuột hoặc chụm hai ngón để phóng. chấm trắng: bạn · 🏠 nơi bắt đầu · 🚩 số lãnh thổ · chấm cam: nhà người khác. Chạm vào bản đồ để cắm cờ 📍 dẫn đường.</span></div>
+          <details class="dl-old"><summary>Lãnh địa, tài nguyên và bản đồ chi tiết quanh bạn</summary>${h.replace(/ Cổng sang vùng khác có dấu ⛩️ trên bản đồ: [^<]*/,'')}</details>`;setTimeout(dlMapDraw,60);}}catch(e){}return h;};}
   (function(){try{const st=document.createElement('style');st.textContent='.dl-map .dl-mw{position:relative;margin:8px 0 6px}.dl-map #dlmap{width:100%;aspect-ratio:1/1;max-height:72vh;display:block;border-radius:12px;touch-action:none;cursor:grab;background:#26547a}.dl-map .dl-mb{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}.dl-map .dl-mb .btn{min-width:38px;padding:6px 0;font-size:17px;font-weight:700;color:#fff;background:rgba(30,24,18,.86);border:1px solid rgba(255,210,122,.5)}.dl-old{margin-top:8px}.dl-old>summary{cursor:pointer;padding:8px 4px;opacity:.85}';document.head.appendChild(st);
     const pts=new Map();let moved=0,pd=0;const g=(e,cv)=>{const r=cv.getBoundingClientRect(),V=dlMV();return [V.x0+(e.clientX-r.left)/r.width*V.span,V.z0+(e.clientY-r.top)/r.height*V.span,r];};
     document.addEventListener('pointerdown',e=>{const cv=e.target&&e.target.id==='dlmap'?e.target:null;if(!cv)return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1)moved=0;if(pts.size===2){const a=[...pts.values()];pd=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);}try{cv.setPointerCapture(e.pointerId);}catch(er){}},true);
@@ -24181,7 +24181,7 @@ setInterval(()=>{try{if(typeof VTH==='object'&&S)VTH.MAX=24+6*phxBonus('kho');}c
 {const _ph=petsHourly;petsHourly=function(gh){return _ph.call(this,gh*(1+0.06*phxBonus('nuoi')));};}
 /* ---------- BẢNG ---------- */
 function phxGoalHtml(g){const h=phxHave(g),ok=h>=g.n;return `<li class="${ok?'ok':''}">${ok?'✅':'⬜'} ${esc(g.t)} <span class="muted">${g.ty==='h'?'cấp '+Math.max(0,h)+'/'+g.n:g.ty==='bed'?(h>=0?'dư '+h:'thiếu '+(-h))+'/'+g.n:Math.max(0,h)+'/'+g.n}</span></li>`;}
-function phxHtml(){try{const s=phxS(),L=S.folk||[];let h=`<div class="phx-box"><div class="phx-hd"><b>🏛️ Người phụ trách</b><span class="small muted">Giao mỗi mảng cho một người: họ tự chọn chỗ cắm mốc công trình, đưa người rảnh vào việc, mở rộng dần tới cấp ${PHX_MAX}.</span></div>`;
+function phxHtml(){try{const s=phxS(),L=S.folk||[];if(!L.some(f=>!f.cap&&!f.kid)&&!Object.values(s.r||{}).some(x=>x&&x.u!=null))return `<div class="phx-box"><div class="phx-hd"><b>🏛️ Người phụ trách</b></div><p class="small muted">Khi có người theo về ở, bạn giao được 6 mảng cho họ lo: 🌾 ruộng đồng, 🏠 nhà cửa, ⚔️ quân đội, 📦 kho, 🍲 lương thực, 🐄 chăn nuôi. Mỗi người tự mở rộng mảng của mình tới cấp 5.</p></div>`;let h=`<div class="phx-box"><div class="phx-hd"><b>🏛️ Người phụ trách</b><span class="small muted">Giao mỗi mảng cho một người: họ tự chọn chỗ cắm mốc công trình, đưa người rảnh vào việc, mở rộng dần tới cấp ${PHX_MAX}.</span></div>`;
     if(!L.some(f=>!f.cap))h+=`<p class="small muted">Làng chưa có ai (hoặc chỉ có tù binh chưa quy phục). Nhận người vào làng rồi quay lại giao việc phụ trách.</p>`;
     for(const R of PHX_R){const e=s.r[R.id]||{},f=phxWho(R.id),lv=phxLv(R),nx=R.L[lv];
       const open=G.phxOpen===R.id||G.phxPick===R.id,lg0=s.log.find(x=>x.r===R.id);
@@ -24241,6 +24241,129 @@ function ntrTick(){if(!NTR.on||!G.on||!G.R||!G.sc||!G.cam)return;if((NTR.f=(NTR.
   catch(e){NTR.on=false;NTR.err=String(e&&e.message||e);console.warn('nạp trước hình',e);}}
 {const _at=animTick;animTick=function(dt){_at.apply(this,arguments);ntrTick();};}
 {const _si=sceneInit;sceneInit=function(){const r=_si.apply(this,arguments);Object.assign(NTR,{q:[],f:0,scanT:-9,done:new WeakSet(),tex:new WeakSet()});return r;};}
+/* ===================== CHẤT LƯỢNG ĐỒ THEO TAY NGHỀ =====================
+   Mỗi công cụ (có độ bền) hoặc y phục làm ra sẽ có 1 trong 4 loại, ghi vào ô đồ là s.q:
+     0 ▫ Thô  · 1 Thường · 2 ★ Khéo · 3 ★★ Tinh xảo.
+   Tay nghề (cấp kỹ năng của món đang làm) càng cao càng ít đồ thô, nhiều đồ khéo; ngủ đủ giấc (Khỏe khoắn) dễ ra đồ khéo hơn.
+   Tác dụng: công cụ mòn chậm/nhanh hơn và vung nhanh/chậm hơn; áo ấm hơn/kém hơn. Áo đang mặc giữ loại trong S.cq[chỗ mặc].
+   Cất vào rương hay lấy ra (ô chỉ chứa 1 món): chuyển nguyên ô, giữ cả độ bền lẫn loại. */
+const CL_N=['Thô','Thường','Khéo','Tinh xảo'],CL_IC=['▫','','★','★★'];
+const CL_WEAR=[1.35,1,1/1.3,1/1.8],CL_SPD=[1.1,1,0.93,0.86],CL_WARM=[-1,0,1,2];
+function clOk(id){const I=ITEMS[id];return !!I&&(!!L4DUR[id]||I.t==='wear');}
+function clOdds(sk){const lv=Math.min(5,skLv(sk||'craft')),r=S.buff&&S.buff.rested>TNOW()?4:0;
+  const tho=Math.max(0,30-6*lv),tinh=Math.min(30,1+2.6*lv+r/2),kheo=Math.min(60,8+5*lv+r);return {tho,kheo,tinh};}
+function clRoll(sk){const o=clOdds(sk),x=Math.random()*100;return x<o.tinh?3:x<o.tinh+o.kheo?2:x>=100-o.tho?0:1;}
+function clTag(q){return q==null||q===1?'':`${CL_IC[q]} ${CL_N[q]}`;}
+function clFx(id,q){if(q==null||q===1)return '';const I=ITEMS[id];if(I&&I.t==='wear')return `${CL_WARM[q]>0?'ấm thêm':'kém ấm'} ${Math.abs(CL_WARM[q])}`;
+  return q===0?'mau mòn hơn, vung chậm hơn 10%':`bền gấp ${q===2?'1,3':'1,8'} lần, vung nhanh hơn ${q===2?7:14}%`;}
+function clMark(id,sk){let s=null;for(let i=S.inv.length-1;i>=0;i--){const x=S.inv[i];if(x&&x.id===id&&x.q==null&&(x.d==null||x.d>=100)){s=x;break;}}if(!s)return;
+  s.q=clRoll(sk);if(s.q===1)return;const I=ITEMS[id];
+  if(s.q>=2){uiToast(`${CL_IC[s.q]} Làm khéo tay: ${I.n} loại ${CL_N[s.q]} (${clFx(id,s.q)}).`,'gold');try{sfx('level');}catch(e){}}
+  else uiToast(`▫ ${I.n} làm hơi vụng: loại Thô (${clFx(id,0)}). Lên tay nghề sẽ đỡ hơn.`,'');}
+/* đánh dấu đồ vừa làm xong (cả làm chậm theo công đoạn lẫn làm ngay) */
+{const _c=cnt;cnt=function(k,id,n){const r=_c.apply(this,arguments);try{if(k==='craft'&&clOk(id)&&G.work&&G.work.r&&G.work.r.out&&G.work.r.out[id]){const sk=(G.work&&G.work.sk)||'craft';for(let i=0;i<(n||1);i++)clMark(id,sk);uiHotbar();}}catch(e){console.warn('chất lượng',e);}return r;};}
+/* công cụ: mòn theo loại */
+{const _ht=hitTarget;hitTarget=function(t){const s=S.inv[S.sel],q=s&&s.q,was=s&&s.d;const r=_ht.apply(this,arguments);
+  try{if(s&&q!=null&&q!==1&&S.inv[S.sel]===s&&L4DUR[s.id]){const a=was??100,b=s.d??100;if(b<a)s.d=Math.max(0,+(a-(a-b)*CL_WEAR[q]).toFixed(2));}}catch(e){}return r;};}
+/* công cụ: vung nhanh chậm theo loại */
+{const _sp=swingPer;swingPer=function(t){let p=_sp(t);const s=S.inv[S.sel];if(s&&s.q!=null&&L4DUR[s.id])p*=CL_SPD[s.q];return p;};}
+/* y phục: nhớ loại khi mặc, trả lại khi cởi */
+function clBack(id,q){if(q==null)return;for(let i=S.inv.length-1;i>=0;i--){const x=S.inv[i];if(x&&x.id===id&&x.q==null){x.q=q;return;}}}
+{const _wi=wearItem;wearItem=function(i){const s=S.inv[i],I=s&&ITEMS[s.id];if(!I||I.t!=='wear')return _wi.apply(this,arguments);
+  const slot=I.slot||'body',cq=S.cq||(S.cq={}),oldId=S.wear[slot],oldQ=cq[slot],q=s.q,id=s.id;const r=_wi.apply(this,arguments);
+  try{if(S.wear[slot]===id&&S.inv[i]!==s){if(q!=null)cq[slot]=q;else delete cq[slot];if(oldId)clBack(oldId,oldQ);}}catch(e){}return r;};}
+{const _uw=unwear;unwear=function(slot){const cq=S.cq||(S.cq={}),id=S.wear[slot],q=cq[slot];const r=_uw.apply(this,arguments);
+  try{if(id&&!S.wear[slot]){delete cq[slot];clBack(id,q);}}catch(e){}return r;};}
+{const _ww=wearWarm;wearWarm=function(){let w=_ww();const cq=S.cq||{};for(const k in cq)if(S.wear&&S.wear[k])w+=CL_WARM[cq[k]]||0;return w;};}
+/* cất vào rương / lấy ra: món 1 chiếc thì chuyển nguyên ô (giữ độ bền, loại) */
+document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('[data-a="xfer"]');if(!el)return;const B=G.popt&&G.popt.b;if(!B)return;const st=S.store[B.id];if(!st)return;
+  const from=el.dataset.f==='inv'?S.inv:st,to=el.dataset.f==='inv'?st:S.inv,i=+el.dataset.i,s=from[i];if(!s||maxStack(s.id)>1)return;
+  e.stopImmediatePropagation();e.preventDefault();const j=to.findIndex(x=>!x);if(j<0){uiToast('Hết chỗ chứa.','bad');return;}to[j]=s;from[i]=null;uiHotbar();uiOpenRefresh();save();},true);
+/* dấu sao trên ô đồ */
+function clBadge(el,s){if(!el||!s||s.q==null||s.q===1)return;el.insertAdjacentHTML('beforeend',`<b class="clq q${s.q}" title="${CL_N[s.q]}">${s.q===0?'▫':CL_IC[s.q]}</b>`);}
+{const _uh=uiHotbar;uiHotbar=function(){_uh.apply(this,arguments);try{for(let i=0;i<HOTN;i++)clBadge(document.querySelector(`#hot [data-hot="${i}"]`),S.inv[i]);}catch(e){}};}
+{const _bp=l4BagPost;l4BagPost=function(){_bp.apply(this,arguments);try{const p=$('#panel');if(!p)return;p.querySelectorAll('.sl[data-i]').forEach(el=>{const s=S.inv[+el.dataset.i];clBadge(el,s);if(s&&s.q!=null&&s.q!==1){const t=el.getAttribute('aria-label')||ITEMS[s.id].n;el.title=`${t} · ${CL_N[s.q]}: ${clFx(s.id,s.q)}`;}});}catch(e){}};}
+/* bảng chế tạo: ghi cơ hội ra đồ khéo theo tay nghề */
+{const _ch=craftHtml;craftHtml=function(){const h=_ch.apply(this,arguments);try{const o=clOdds('craft');
+  return `<div class="clbar">🎯 Tay nghề làm công cụ, áo: Khéo ★ ${Math.round(o.kheo)}% · Tinh xảo ★★ ${Math.round(o.tinh)}%${o.tho>0?` · Thô ▫ ${Math.round(o.tho)}%`:''}${S.buff&&S.buff.rested>TNOW()?' <span class="muted">(đang Khỏe khoắn)</span>':''}</div>`+h;}catch(e){return h;}};}
+(function(){const c=document.createElement('style');c.textContent=`.clq{position:absolute;left:2px;top:1px;font-size:10px;line-height:1;font-style:normal;pointer-events:none;text-shadow:0 0 2px #000}.clq.q0{color:#bbb}.clq.q2{color:#ffd65a}.clq.q3{color:#ffb02e}.clbar{font-size:12px;padding:6px 8px;margin:0 0 6px;border-radius:8px;background:rgba(255,214,90,.1);border:1px solid rgba(255,214,90,.25)}`;document.head.appendChild(c);})();
+/* ===================== TỔ ẤM: ĐIỂM ĐẦY ĐỦ CỦA NHÀ Ở =====================
+   Tính quanh giường (bán kính TA_R): mái nhà (cỡ nhà theo nha.js), bếp lửa, chỗ chứa, đèn đuốc, nước, tường vách, đồ dùng và trang trí.
+   Bậc: Tạm bợ (0-3) · Ấm cúng (4-6) · Đầy đủ (7-9) · Khang trang (10-12) · Tổ ấm (13+).
+   Tác dụng (theo giường ngủ đêm đó): "Khỏe khoắn" lâu thêm 6% mỗi điểm, thêm máu khi thức dậy, tinh thần mỗi sáng;
+   thể lực tối đa +1 mỗi 3 điểm (theo nhà tốt nhất); từ 8 điểm có giường trống thì cứ 3 ngày có người lỡ đường xin về ở.
+   Bảng hiện ở Xây dựng → Nâng cấp (trên "Nhà của bạn"), kèm gợi ý nên thêm gì. Trạng thái: S.ta {best, d (ngày khách tới gần nhất), am (ngày thưởng tinh thần)}. */
+const TA_R=200,TA_LV=[[0,'Tạm bợ','🏚️'],[4,'Ấm cúng','🛖'],[7,'Đầy đủ','🏠'],[10,'Khang trang','🏡'],[13,'Tổ ấm','🏯']];
+const TA_C=[
+  ['roof','Mái che',4,'dựng thêm mái quanh giường (nhà càng lớn càng nhiều điểm)'],
+  ['fire','Bếp lửa',2,'đặt bếp lửa hoặc lò bếp gần giường'],
+  ['store','Chỗ chứa',2,'giỏ, rương, chum (3 cái được đủ điểm)'],
+  ['light','Đèn đuốc',1,'cắm đuốc hoặc cây đuốc đứng'],
+  ['water','Nước',1,'giếng hoặc chum nước gần nhà'],
+  ['wall','Vách che',1,'dựng ít nhất 4 tấm vách quanh giường'],
+  ['use','Đồ dùng',2,'bàn chế tác, khung dệt, giá phơi, cối…'],
+  ['deco','Trang trí',2,'cột vật tổ, đồ trang trí, hoa…']];
+function taS(){return S.ta||(S.ta={best:0,d:-9,am:-9});}
+function taCat(b){const d=pieceDef(b.k);if(!d)return null;const k=b.k,n=(d.n||'')+'';
+  if(d.kind==='roof')return null;if(d.bed)return null;
+  if(d.fuel||/hearth|campfire|Hearth|bếp/i.test(k+n))return 'fire';
+  if(/torch|lamp|lantern|đuốc|đèn/i.test(k+n))return 'light';
+  if(/well|giếng|chum nước|waterJar/i.test(k+n))return 'water';
+  if(d.store)return 'store';
+  if(d.kind==='wall'||/^(wall|stoneWall|wallDoor|wallWindow|stoneWallDoor|bambooWall|mudWall)/.test(k)||/vách|tường/i.test(n))return 'wall';
+  if(/totem|deco|flower|vase|statue|drum|vật tổ|trang trí|hoa|tượng|trống|chuông|rèm|thảm|chiếu/i.test(k+n))return 'deco';
+  if(/workbench|carve|loom|potter|grind|mortar|dryRack|tanRack|table|bench|chair|shelf|bàn|ghế|kệ|giá|cối|khung/i.test(k+n))return 'use';
+  return null;}
+function taScore(bed){const r={pts:0,c:{},tier:0};if(!bed)return r;const near=S.builds.filter(b=>b!==bed&&b.prog==null&&!b.remote&&Math.hypot(b.x-bed.x,b.z-bed.z)<TA_R&&Math.abs((b.y||0)-(bed.y||0))<80);
+  let tier=0;try{const o=(NHA.list||[]).find(x=>x.b===bed);tier=o?o.tier:0;}catch(e){}
+  const cnt={};for(const b of near){const c=taCat(b);if(c)cnt[c]=(cnt[c]||0)+1;}
+  const v={roof:tier,fire:cnt.fire?2:0,store:Math.min(2,cnt.store>=3?2:cnt.store?1:0),light:cnt.light?1:0,water:cnt.water?1:0,wall:(cnt.wall||0)>=4?1:0,use:Math.min(2,cnt.use||0),deco:Math.min(2,cnt.deco||0)};
+  for(const [k,,mx] of TA_C){r.c[k]=Math.min(mx,v[k]||0);r.pts+=r.c[k];}r.tier=tier;return r;}
+function taLv(p){let i=0;for(let j=0;j<TA_LV.length;j++)if(p>=TA_LV[j][0])i=j;return i;}
+function taBeds(){return S.builds.filter(b=>b.prog==null&&!b.remote&&pieceDef(b.k)&&pieceDef(b.k).bed);}
+function taMyBed(){try{if(typeof hoBed==='function'){const b=hoBed();if(b)return b;}}catch(e){}return taBeds()[0]||null;}
+function taBest(){let best=0;for(const b of taBeds()){const p=taScore(b).pts;if(p>best)best=p;}taS().best=best;return best;}
+/* ngủ: Khỏe khoắn lâu hơn, thêm máu, tinh thần buổi sáng */
+{const _sl=sleep;sleep=function(b){const night=isNight()&&!G.sleeping;const r=_sl.apply(this,arguments);try{if(!night||!b)return r;const sc=taScore(b),p=sc.pts,L=TA_LV[taLv(p)];
+  if(p>0){S.p.hp=Math.min(100,S.p.hp+Math.round(p*1.5));setTimeout(()=>{try{if(S&&S.buff&&S.buff.rested>TNOW())S.buff.rested=TNOW()+(S.buff.rested-TNOW())*(1+0.06*p);
+    const A=taS(),day=S.day;if(A.am!==day&&p>=4){A.am=day;if(typeof l4Spirit==='function')l4Spirit(Math.min(8,Math.floor(p/2)),1);}}catch(e){}},4800);}
+  uiToast(`${L[2]} Ngủ trong nhà ${L[1]} (${p} điểm tổ ấm)${p>0?': khỏe khoắn lâu thêm '+Math.round(p*6)+'%':''}.`,p>=7?'gold':'');}catch(e){console.warn('tổ ấm',e);}return r;};}
+/* thể lực tối đa theo nhà tốt nhất */
+{const _ms=maxStam;maxStam=function(){return _ms.apply(this,arguments)+Math.floor((S&&S.ta&&S.ta.best||0)/3);};}
+/* khách lỡ đường xin về ở */
+const TA_N=['Cụ Lành','Chị Mận','Anh Tùng','Bé Sen','Ông Gù','Cô Thắm','Chú Bờm','Anh Đá','Chị Lụa','Anh Sậy','Cô Mây','Bác Cối'];
+function taGuest(force){const A=taS(),day=Math.floor(TNOW());if(!force&&(A.best<8||day-A.d<3))return null;const bed=freeBed();if(!bed)return null;
+  const used=new Set((S.folk||[]).map(f=>f.n));const nm=TA_N.find(n=>!used.has(n));if(!nm)return null;const sps=Object.keys(DAN_SP);
+  const f={n:nm,role:'gatherer',seed:100+Math.floor(Math.random()*800),sex:/Chị|Cô|Bé|Bà/.test(nm)?'f':'m',bed:bed.id,job:'idle',x:P.x+25,z:P.z+25,fed:TNOW(),lv:1,sp:sps[Math.floor(Math.random()*sps.length)],xp:0};
+  S.folk=S.folk||[];S.folk.push(f);try{if(typeof qdUid==='function')qdUid(f);}catch(e){}try{folkSpawn(f);}catch(e){}A.d=day;try{cnt('cnt','folk');}catch(e){}
+  uiToast(`🧳 ${nm} lỡ đường, thấy nhà bạn ấm cúng nên xin ở lại (${DAN_SP[f.sp][1]}). Giao việc ở bảng Dân làng.`,'gold');try{sfx('level');}catch(e){}save();return f;}
+setInterval(()=>{try{if(!G.on||!S||!S.builds||G.sleeping)return;taBest();if(S.hour>=8&&S.hour<17)taGuest(false);}catch(e){}},6000);
+/* bảng tổ ấm */
+function taHtml(){const bed=taMyBed();if(!bed)return `<div class="tabox"><b>🏡 Tổ ấm</b><p class="small muted">Chưa có giường. Dựng giường dưới mái để bắt đầu có nhà.</p></div>`;
+  const sc=taScore(bed),i=taLv(sc.pts),L=TA_LV[i],nx=TA_LV[i+1];const rows=TA_C.map(([k,n,mx,tip])=>`<div class="tarow${sc.c[k]>=mx?' ok':''}"><span>${n}</span><i style="--v:${Math.round(100*sc.c[k]/mx)}%"></i><em>${sc.c[k]}/${mx}</em>${sc.c[k]<mx?`<small>${tip}</small>`:''}</div>`).join('');
+  return `<div class="tabox"><b>${L[2]} Tổ ấm: ${L[1]} · ${sc.pts} điểm</b><p class="small muted">${nx?`Thêm ${nx[0]-sc.pts} điểm nữa lên ${nx[1]}. `:'Đã là tổ ấm trọn vẹn. '}Ngủ ở đây: khỏe khoắn lâu thêm ${Math.round(sc.pts*6)}%, thể lực tối đa +${Math.floor(sc.pts/3)}${sc.pts>=8?', người lỡ đường sẽ xin về ở khi có giường trống':''}.</p>${rows}</div>`;}
+if(typeof upHtml==='function'){const _uh=upHtml;upHtml=function(){let h=_uh.apply(this,arguments);try{h=taHtml()+h;}catch(e){}return h;};}
+(function(){const c=document.createElement('style');c.textContent=`.tabox{padding:8px 10px;margin:0 0 8px;border-radius:10px;background:rgba(255,190,120,.08);border:1px solid rgba(255,190,120,.25)}.tabox p{margin:4px 0 6px}.tarow{display:grid;grid-template-columns:76px 1fr 34px;gap:2px 6px;align-items:center;font-size:12px;margin:3px 0}.tarow i{height:6px;border-radius:3px;background:linear-gradient(90deg,#ffb45a var(--v),rgba(255,255,255,.12) var(--v))}.tarow em{font-style:normal;text-align:right}.tarow small{grid-column:1/-1;opacity:.7;font-size:11px}.tarow.ok span{color:#9be39b}`;document.head.appendChild(c);})();
+/* ===================== SẮP NGHĨ RA: CÔNG THỨC GẦN MỞ KHOÁ =====================
+   Cuối bảng Chế tạo: tối đa 5 công thức chưa học mà thiếu ít điều kiện nhất, ghi rõ còn thiếu gì:
+   chưa từng thấy nguyên liệu nào (S.seen), kỹ năng nào cần lên cấp mấy (r.lv), cần ghi chép (r.note) hay thời đại sau (r.age).
+   Bấm "Đánh dấu" để ghim theo dõi: khi đủ điều kiện mà học được sẽ báo riêng (S.sph). */
+function sphMiss(r){const m=[];for(const k of (r.req||[]))if(!S.seen[k])m.push({t:'seen',k,s:ITEMS[k]?ITEMS[k].n:k});
+  if(r.lv)for(const k in r.lv){const d=r.lv[k]-skLv(k);if(d>0)m.push({t:'lv',k,d,s:`${SKILL[k]||k} cấp ${r.lv[k]} (đang ${skLv(k)})`});}
+  try{if(r.note&&!b3has(r.note))m.push({t:'note',s:'một ghi chép mới (xem 📜 Ghi chép)'});}catch(e){}
+  try{if(r.age&&(S.age||0)<r.age)m.push({t:'age',s:'lên thời đại sau'});}catch(e){}return m;}
+function sphList(n){const out=[];for(const r of RECIPES){if(S.known['r:'+r.id])continue;const m=sphMiss(r);if(!m.length||m.some(x=>x.t==='age'))continue;
+  const cost=m.reduce((a,x)=>a+(x.t==='lv'?x.d*1.5:x.t==='note'?2:1),0);if(cost>3)continue;out.push({r,m,cost});}
+  out.sort((a,b)=>a.cost-b.cost||String(a.r.id).localeCompare(b.r.id));return out.slice(0,n||5);}
+function sphHtml(){const L=sphList(5);if(!L.length)return '';const pin=(S.sph||{});
+  return `<div class="sph"><b>🔓 Sắp nghĩ ra</b><span class="small muted"> · thiếu ít điều kiện nhất</span>${L.map(({r,m})=>{const id=Object.keys(r.out)[0],I=ITEMS[id];
+    return `<div class="sph-r"><span class="sph-i">${typeof icon==='function'?icon(id):''}</span><div><b>${esc(I?I.n:id)}</b><small>Còn thiếu: ${m.map(x=>x.t==='seen'?`thấy <u>${esc(x.s)}</u>`:esc(x.s)).join(', ')}</small></div><button class="btn sm${pin[r.id]?' on':''}" data-a="sphpin" data-id="${esc(r.id)}">${pin[r.id]?'📌 Đang theo':'Theo dõi'}</button></div>`;}).join('')}</div>`;}
+{const _ch=craftHtml;craftHtml=function(){const h=_ch.apply(this,arguments);try{return h+sphHtml();}catch(e){return h;}};}
+document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('[data-a="sphpin"]');if(!el)return;e.stopImmediatePropagation();const P2=S.sph||(S.sph={}),id=el.dataset.id;
+  if(P2[id])delete P2[id];else P2[id]=1;save();uiOpenRefresh();},true);
+{const _uc=unlockCheck;unlockCheck=function(){const P2=S&&S.sph;const r=_uc.apply(this,arguments);try{if(P2)for(const id in P2)if(S.known['r:'+id]){delete P2[id];const R=RECIPES.find(x=>x.id===id),o=R&&Object.keys(R.out)[0];
+  uiToast(`📌 Đã nghĩ ra món bạn theo dõi: ${ITEMS[o]?ITEMS[o].n:id}. Mở 🛠️ Chế tạo để làm.`,'gold');}}catch(e){}return r;};}
+(function(){const c=document.createElement('style');c.textContent=`.sph{margin:8px 0 4px;padding:8px 10px;border-radius:10px;background:rgba(140,200,255,.07);border:1px solid rgba(140,200,255,.22)}.sph-r{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;margin-top:6px}.sph-r small{display:block;opacity:.8;font-size:11px;line-height:1.35}.sph-r u{text-decoration:none;color:#ffd27a}.sph-i{width:30px;height:30px;display:flex;align-items:center;justify-content:center}.sph-i svg,.sph-i img{max-width:28px;max-height:28px}.sph .btn.on{background:#2f5a3a}`;document.head.appendChild(c);})();
 bootHot();
 </script>
 <script>/*PWA-UI*/(function(){
