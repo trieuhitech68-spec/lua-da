@@ -69,7 +69,7 @@ function sxHud(){try{if(typeof G==='undefined'||!G.on)return;const m=document.ge
     fix(document.getElementById('compass'),6);fix(document.getElementById('toasts'),34);fix(document.querySelector('[id^="spfp"]'),6);fix(document.getElementById('regban'),38);}catch(e){}}
 setInterval(sxHud,1200);
 addEventListener('resize',()=>{try{const m=document.getElementById('menu');if(m)m.classList.remove('sx-t1','sx-t2');}catch(e){}});
-{const st=document.createElement('style');st.textContent=`#game #menu.sx-t1{gap:4px!important}#game #menu.sx-t1 button{min-width:50px!important;width:50px!important;padding-left:2px!important;padding-right:2px!important}#game #menu.sx-t1 button i{font-size:9.5px!important;max-width:46px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+{const st=document.createElement('style');st.textContent=`#game #menu.sx-t1{gap:4px!important}#game #menu.sx-t1 button{min-width:50px!important;width:50px!important;padding-left:2px!important;padding-right:2px!important}#game #menu.sx-t1 button i{font-size:9.5px!important;max-width:48px;margin:0 auto;overflow:hidden;white-space:normal;line-height:1.05;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-align:center;word-break:normal}
 #game #menu.sx-t2 button{min-width:42px!important;width:42px!important}#game #menu.sx-t2 button i{display:none!important}`;document.head.appendChild(st);}
 /* thẻ công trình thấp lại: ảnh 68 điểm (trước 92) để một màn hình thấy được nhiều món hơn */
 {const st=document.createElement('style');st.textContent=`#game .panel .u8-grid.b4grid .bc>.ic{height:68px}#game .panel .u8-grid.b4grid .bc>.ic img{width:68px;height:68px}#game .panel .u8-grid.b4grid .bc>.ic b{font-size:32px}`;document.head.appendChild(st);}

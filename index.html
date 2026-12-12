@@ -2,7 +2,7 @@
 <html lang="vi"><head><meta charset="utf-8"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2a1608">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Lửa Đá">
-<link rel="apple-touch-icon" href="/icons/icon-180.png"><link rel="icon" type="image/png" href="/icons/icon-192.png"><meta name="ld-ver" content="20261211212851">
+<link rel="apple-touch-icon" href="/icons/icon-180.png"><link rel="icon" type="image/png" href="/icons/icon-192.png"><meta name="ld-ver" content="20261212012551">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#160f0a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Lửa Đá: Từ Hai Bàn Tay Trắng</title>
@@ -21833,7 +21833,7 @@ function vthTick(f,dt){if(!f._o)folkSpawn(f);if(!f._bag)f._bag={};const home=fol
           V.go=null;}}}}
   else if(f.job==='craft'){/* thợ thủ công: ngồi ở bàn chế tác (không có thì gần nhà), cứ ~35 giây làm một món từ vật liệu trong kho làng.
        Chỉ làm món đã biết công thức, kho còn dưới 24 cái, và luôn chừa lại 6 đơn vị mỗi loại nguyên liệu; món cần trạm (bàn chế tác, khung thuộc da, lò nung, bếp) thì phải có trạm đó gần nhà. */
-    f._st='work';if(!V.wb||G.t-V.wbT>10||G.t<V.wbT){V.wbT=G.t;V.wb=S.builds.find(b=>b.k==='workbench'&&b.prog==null&&!b.remote&&Math.hypot(b.x-home.x,b.z-home.z)<700)||home;}const wb=V.wb;tx=wb.x+16;tz=wb.z+6;
+    f._st='work';if(!V.wb||G.t-V.wbT>10||G.t<V.wbT){V.wbT=G.t;V.wb=S.builds.find(b=>b.k==='workbench'&&b.prog==null&&!b.remote&&Math.hypot(b.x-home.x,b.z-home.z)<700)||home;}const wb=V.wb;{/* mỗi thợ một chỗ quanh bàn, đứng ngoài mép bàn (trước đây cả nhóm dồn vào một điểm, lọt vào trong bàn) */const cr=S.folk.filter(q=>q.job==='craft'&&!q.cap),k=Math.max(0,cr.indexOf(f)),ro=(wb.r||0)*Math.PI/2,a=ro+Math.PI*0.5+(k%6)*(Math.PI/3),R=wb===home?36:36+Math.floor(k/6)*14;tx=wb.x+Math.sin(a)*R;tz=wb.z+Math.cos(a)*R;}
     if(near2(tx,tz,10)){tx=f.x;tz=f.z;pose='chop';f._ry=Math.atan2(wb.x-f.x,wb.z-f.z);if(V.mk==null)V.mk=G.t+30+Math.random()*10;else if(G.t>V.mk){V.mk=null;const L=vthStores(home),has=st=>!st||S.builds.some(b=>b.prog==null&&!b.remote&&pieceDef(b.k)&&pieceDef(b.k).st===st&&Math.hypot(b.x-home.x,b.z-home.z)<700&&(!pieceDef(b.k).fuel||fireLit(b)));let made=null;
         for(const id of VTH.MAKE){const r=RECIPES.find(x=>x.id===id);if(!r||!S.known['r:'+id]||!has(r.st))continue;const out=Object.keys(r.out)[0];if(vthHave(L,out)>=VTH.MAX)continue;let ok=true;for(const k in r.in)if(vthHave(L,k)<r.in[k]+VTH.KEEP)ok=false;if(!ok)continue;for(const k in r.in)vthTake(L,k,r.in[k]);const st=storeNear(f.x,f.z);if(st){slotsAdd(S.store[st.id],out,r.out[out]);made=out;}break;}
         if(made){try{puff(f.x,hAt(f.x,f.z)+14,f.z,'#cdbb9a',3);}catch(e){}if(typeof danXp==='function')danXp(f,1);save();}else rest(20);}}}
@@ -22228,7 +22228,7 @@ function sxHud(){try{if(typeof G==='undefined'||!G.on)return;const m=document.ge
     fix(document.getElementById('compass'),6);fix(document.getElementById('toasts'),34);fix(document.querySelector('[id^="spfp"]'),6);fix(document.getElementById('regban'),38);}catch(e){}}
 setInterval(sxHud,1200);
 addEventListener('resize',()=>{try{const m=document.getElementById('menu');if(m)m.classList.remove('sx-t1','sx-t2');}catch(e){}});
-{const st=document.createElement('style');st.textContent=`#game #menu.sx-t1{gap:4px!important}#game #menu.sx-t1 button{min-width:50px!important;width:50px!important;padding-left:2px!important;padding-right:2px!important}#game #menu.sx-t1 button i{font-size:9.5px!important;max-width:46px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+{const st=document.createElement('style');st.textContent=`#game #menu.sx-t1{gap:4px!important}#game #menu.sx-t1 button{min-width:50px!important;width:50px!important;padding-left:2px!important;padding-right:2px!important}#game #menu.sx-t1 button i{font-size:9.5px!important;max-width:48px;margin:0 auto;overflow:hidden;white-space:normal;line-height:1.05;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-align:center;word-break:normal}
 #game #menu.sx-t2 button{min-width:42px!important;width:42px!important}#game #menu.sx-t2 button i{display:none!important}`;document.head.appendChild(st);}
 /* thẻ công trình thấp lại: ảnh 68 điểm (trước 92) để một màn hình thấy được nhiều món hơn */
 {const st=document.createElement('style');st.textContent=`#game .panel .u8-grid.b4grid .bc>.ic{height:68px}#game .panel .u8-grid.b4grid .bc>.ic img{width:68px;height:68px}#game .panel .u8-grid.b4grid .bc>.ic b{font-size:32px}`;document.head.appendChild(st);}
@@ -24544,6 +24544,20 @@ document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closes
 #lhbox{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:45;width:min(340px,calc(100vw - 20px));padding:12px 14px;border-radius:14px;background:rgba(36,20,30,.97);border:1px solid rgba(255,160,200,.4);color:#f6e8ee;box-sizing:border-box;text-align:center}#lhbox h3{margin:2px 0 6px}#lhbox .btn{margin:4px 3px}.lh-r{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;text-align:left;padding:7px 0;border-top:1px solid rgba(255,255,255,.08)}.lh-r small{grid-column:1;opacity:.8;font-size:11px}.lh-r .btn{grid-row:1/3;grid-column:2}
 .lh-stage{height:120px;overflow:hidden;display:flex;align-items:center;justify-content:center;margin:6px 0}.lh-bar{position:relative;width:100%;height:22px;border-radius:11px;background:rgba(255,255,255,.12)}.lh-bar i{position:absolute;top:-4px;bottom:-4px;border-radius:8px;background:rgba(255,200,60,.45);border:2px solid #ffc83c}.lh-bar b{position:absolute;top:-8px;width:4px;height:38px;margin-left:-2px;background:#ff4a3a;border-radius:2px}
 .lh-coi{position:relative;width:90px;height:116px}.lh-coi i{position:absolute;left:15px;right:15px;bottom:0;height:24px;border-radius:0 0 30px 30px;background:#6b4a2e;border:3px solid #8a6440;transition:box-shadow .08s}.lh-coi i.on{box-shadow:0 0 0 5px rgba(255,230,120,.7)}.lh-coi b{position:absolute;left:38px;bottom:18px;width:14px;height:58px;border-radius:7px;background:#c9a274}.lh-sc{font-size:13px;margin:4px 0}.lh-go{font-size:18px;padding:10px 26px}`;document.head.appendChild(c);})();
+/* ---------- VẬT NUÔI, THÚ CHIẾN KHÔNG ĐỨNG ĐÈ LÊN NGƯỜI ----------
+   Người chơi báo: chó, hổ đứng chồng lên người làng (cả lên người chơi), nhìn như dính vào nhau.
+   Trước đây chỉ có người làng dạt nhau, chó dạt nhau; giữa vật nuôi / thú chiến với người thì không ai tránh ai.
+   Giờ mỗi khung hình: vật nuôi đang đi tự do (không bị cưỡi, không bị buộc) và thú chiến đang theo người chơi tự dạt ra khỏi người,
+   người thì không bị đẩy (để người làng vẫn đứng đúng chỗ làm việc). Thú to thì giữ khoảng cách rộng hơn. */
+const TN_R={dog:12,chicken:7,duck:7,rabbit:7,pig:14,goat:13,sheep:13,deer:16,buffalo:24,cow:22,horse:22,elephant:40,monkey:10,bear:22,tiger:22,wolf:15,boar:16};
+function tnR(k){return TN_R[k]||14;}
+function tnPush(o,x,z,min,dt){const dx=o.x-x,dz=o.z-z;if(dx>min||dx<-min||dz>min||dz<-min)return false;const d=Math.sqrt(dx*dx+dz*dz);if(d>=min)return false;
+  const ux=d>0.01?dx/d:Math.cos((o.id||1)*2.4),uz=d>0.01?dz/d:Math.sin((o.id||1)*2.4),k=(min-d)*Math.min(1,dt*30);o.x+=ux*k;o.z+=uz*k;return true;}
+function tnTick(dt){if(!S||!G.on||G.paused||!(dt>0))return;const ppl=[];for(const f of S.folk||[]){if(!f._o||f._st==='sleep')continue;ppl.push([f.x,f.z,f._o.position.y||0,8]);}
+  if(P&&P.model)ppl.push([P.x,P.z,P.y||0,9]);if(!ppl.length)return;
+  for(const q of S.pets||[]){if(!q._o||q.hitch||G.mnt===q||q.dead)continue;const r=tnR(q.k),y=q._o.position.y||0;let mv=false;for(const a of ppl){if(Math.abs(a[2]-y)>30)continue;if(tnPush(q,a[0],a[1],r+a[3],dt))mv=true;}if(mv){q._o.position.x=q.x;q._o.position.z=q.z;}}
+  try{if(typeof LT==='object'&&LT.o&&typeof ltAct==='function'){const p=ltAct();if(p&&!G.mnt){const o={x:LT.x,z:LT.z,id:p.id},r=tnR(p.k);let mv=false;for(const a of ppl)if(tnPush(o,a[0],a[1],r+a[3],dt))mv=true;for(const q of S.pets||[]){if(!q._o||q.hitch||G.mnt===q)continue;if(tnPush(o,q.x,q.z,r+tnR(q.k)*0.8,dt))mv=true;}if(mv){LT.x=o.x;LT.z=o.z;LT.o.position.x=o.x;LT.o.position.z=o.z;}}}}catch(e){}}
+{const _ft=folkTick;folkTick=function(dt){const r=_ft.apply(this,arguments);try{tnTick(dt);}catch(e){if(!G._tnE){G._tnE=1;console.warn('tách nhau',e);}}return r;};}
 bootHot();
 </script>
 <script>/*PWA-UI*/(function(){

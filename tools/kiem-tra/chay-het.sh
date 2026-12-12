@@ -154,4 +154,6 @@ echo "57. Bộ sưu tập (bày đồ bằng nút, đủ bộ có danh hiệu v�
 OUT=$(timeout 900 node suu-tap.js 2>&1); echo "$OUT" | grep -q "^ST-DAT" && ok "$(echo "$OUT" | grep -o 'bộ sưu tập:.*')" || bad "bộ sưu tập, tổng quan: $(echo "$OUT" | tail -1 | cut -c1-700)"
 echo "58. Trò chơi ngày hội (nút 🎪 chỉ ngày hội, ném còn, giã gạo, giải nhất, mỗi ngày một lần)"
 OUT=$(timeout 900 node troi-hoi.js 2>&1); echo "$OUT" | grep -q "^TH-DAT" && ok "$(echo "$OUT" | grep -o 'trò chơi ngày hội:.*')" || bad "trò chơi ngày hội: $(echo "$OUT" | tail -1 | cut -c1-700)"
+echo "59. Không chồng lên nhau (thợ thủ công đứng quanh bàn chế tác, không lọt vào bàn; chó, hổ không đè lên người; chữ thanh nút xuống dòng)"
+OUT=$(timeout 600 node tach-nhau.js 2>&1); echo "$OUT" | grep -q "^TN-DAT" && ok "$(echo "$OUT" | grep -o 'không chồng nhau:.*')" || bad "không chồng nhau: $(echo "$OUT" | tail -1 | cut -c1-700)"
 echo; [ $FAIL = 0 ] && echo "TẤT CẢ ĐẠT" || echo "CÓ BƯỚC HỎNG: sửa xong mới đẩy lên"; exit $FAIL
