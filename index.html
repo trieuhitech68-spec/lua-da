@@ -2,7 +2,7 @@
 <html lang="vi"><head><meta charset="utf-8"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2a1608">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Lửa Đá">
-<link rel="apple-touch-icon" href="/icons/icon-180.png"><link rel="icon" type="image/png" href="/icons/icon-192.png"><meta name="ld-ver" content="20261212012551">
+<link rel="apple-touch-icon" href="/icons/icon-180.png"><link rel="icon" type="image/png" href="/icons/icon-192.png"><meta name="ld-ver" content="20261212020046">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#160f0a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Lửa Đá: Từ Hai Bàn Tay Trắng</title>
@@ -20268,7 +20268,7 @@ function mtOff(q){const m=G.mnt;if(!m)return;m.x=+P.x.toFixed(1);m.z=+P.z.toFixe
 {const _ft=findTarget;findTarget=function(){if(G.mnt&&S)return {type:'mount',m:G.mnt,off:1,d:0,b:{x:P.x,y:P.y+20,z:P.z}};const r=_ft.apply(this,arguments);if(!S||G.work||G.sit||G.ride)return r;if(r&&(r.type==='animal'||r.type==='foe'||r.type==='npc'))return r;let best=null,bd=REACH+16;for(const m of mtList()){const d=Math.hypot(m.x-P.x,m.z-P.z);if(d<bd){bd=d;best=m;}}return best?{type:'mount',m:best,d:bd,b:{x:best.x,y:hAt(best.x,best.z)+24,z:best.z}}:r;};}
 {const _ti=targetInfo;targetInfo=function(t){if(t&&t.type==='mount')return {name:t.m.n||'Ngựa',verb:t.off?'Xuống ngựa':'Cưỡi ngựa',ok:true,icon:'rope'};return _ti.apply(this,arguments);};}
 {const _as=actStart;actStart=function(t){if(t&&t.type==='mount'){if(t.off)mtOff();else mtRide(t.m);return;}if(G.mnt&&t&&t.type!=='animal'&&t.type!=='foe')mtOff(1);return _as.apply(this,arguments);};}
-{const _mv=move;move=function(dx,dz,m,dt,run){if(!G.mnt)return _mv.apply(this,arguments);const k=(run?2.9:1.9)*(1+0.04*(((G.mnt.lv|0)||1)-1)),nx=P.x+dx*112*m*k*dt*1.5,nz=P.z+dz*112*m*k*dt*1.5;/* ngựa lội được suối, chỗ nước tới ngực (sâu ≤ 34), đi chậm lại; chỉ dừng ở chỗ sâu hẳn (trước nước sâu quá 6 là đứng lại: suối nhỏ cũng không qua được) */const wd=wdAt(nx,nz);if(wd>34){if(G.t-(G._mtW||0)>4){G._mtW=G.t;uiToast('🐎 Chỗ này nước quá sâu, ngựa không lội được. Tìm chỗ cạn hơn hoặc xuống ngựa.','');}P.speed=0;return;}
+{const _mv=move;move=function(dx,dz,m,dt,run){if(!G.mnt)return _mv.apply(this,arguments);const k=(run?2.9:1.9)*(1+0.04*(((G.mnt.lv|0)||1)-1)),nx=P.x+dx*112*m*k*dt*1.5,nz=P.z+dz*112*m*k*dt*1.5;/* ngựa lội được suối, chỗ nước tới ngực (sâu ≤ 34), đi chậm lại; chỉ dừng ở chỗ sâu hẳn (trước nước sâu quá 6 là đứng lại: suối nhỏ cũng không qua được) */const wd=wdAt(nx,nz),wl=G.mnt.k==='elephant'?60:34;/* voi cao: lội được chỗ sâu tới ~3 m, ngựa ~1,7 m */if(wd>wl){if(G.t-(G._mtW||0)>4){G._mtW=G.t;uiToast(G.mnt.k==='elephant'?'🐘 Chỗ này nước quá sâu, voi không lội được. Tìm chỗ cạn hơn, đi thuyền hoặc xuống voi.':'🐎 Chỗ này nước quá sâu, ngựa không lội được. Tìm chỗ cạn hơn hoặc xuống ngựa.','');}P.speed=0;return;}
     const st=S.p.stam;const r=_mv.call(this,dx,dz,m,dt*k,false);S.p.stam=Math.max(st,S.p.stam);G.running=!!run;return r;};}
 // tư thế ngồi trên lưng, ngựa chạy theo người
 {const _at=animTick;animTick=function(dt){if(!G.mnt)return _at.apply(this,arguments);const r=_at.apply(this,arguments);
@@ -20293,7 +20293,7 @@ AUJ.ridehorse=function(j){if(gC('cnt:mount')>0)return AQ_DONE;if(j.cf)return aqF
 {const _i=aqInit;aqInit=function(j){_i(j);if(j.k==='tameh'&&j.g==null)j.g=0;};}
 if(typeof HD_L!=='undefined')HD_L.push({id:'ngua',ic:'🐎',t:'Thuần ngựa, cưỡi ngựa',w:()=>(Array.isArray(S.mounts)&&S.mounts.length>0)||(GOALS[S.goal]&&GOALS[S.goal].t==='Thuần ngựa và cưỡi'),p:['<b>Ngựa rừng</b> sống thành đàn ở đồng cỏ, bìa rừng. Cầm hạt kê, chuối hoặc quả mọng, <b>lom khom</b> lại gần và cho ăn 4–6 lần là thuần.','Lại gần ngựa của mình, bấm <b>Hành động</b> để cưỡi. Đi nhanh gần gấp đôi, giữ <b>Chạy</b> để phi gần gấp ba, không tốn thể lực. Bấm Hành động lần nữa để xuống.','Trên lưng ngựa không chặt cây, xây dựng được. Ngựa không lội nước sâu. Xuống ngựa ở đâu, nó đứng chờ ở đó; qua cổng sang vùng khác thì ngựa đi theo.']});
 // đang cưỡi ngựa lội suối thì người không chuyển sang bơi (trước cứ nước sâu quá 11 là bị coi là bơi và tự xuống ngựa giữa dòng)
-{const _sc=swimCheck;swimCheck=function(){if(G.mnt&&wdAt(P.x,P.z)<=36){if(G.swim)G.swim=false;return false;}return _sc.apply(this,arguments);};}
+{const _sc=swimCheck;swimCheck=function(){if(G.mnt&&wdAt(P.x,P.z)<=(G.mnt.k==='elephant'?62:36)){if(G.swim)G.swim=false;return false;}return _sc.apply(this,arguments);};}
 /* ===================== SỦNG THÚ (thú chiến đi theo) · THÚ CƯỠI NÂNG CẤP · MÁY QUAY CẬN CẢNH KHI THAO TÁC · HÀO QUANG DANH HIỆU · XẾP HẠNG LỰC CHIẾN =====================
    SỦNG THÚ: thuần khỉ (chuối, quả mọng), gấu (mật ong, cá, thịt), hổ / báo (thịt) bằng cách cho ăn như thuần gà. Thuần xong nó thành sủng thú:
      - Một con "xuất chiến" đi theo bạn, tự lao vào cắn thú dữ / kẻ địch đang đánh bạn hoặc con bạn đang đánh. Đánh là lên kinh nghiệm, lên cấp (tối đa 30, mỗi cấp +12% đòn).
@@ -22615,7 +22615,7 @@ function dlZoneAt(x,z){const c=dlClim(x,z);let bi=-1,bv=0.5;for(let i=0;i<5;i++)
 function dlBase(x,z){const s=DL.seed,R=DL.R;
   /* lục địa: lớn dần từ tâm, mép vỡ thành vịnh, bán đảo, đảo ven bờ */
   const r=Math.hypot(x,z)/R,cont=1-dlSS(0.62,1.0,r+dlFbm(x/9000+3,z/9000-7,4,s+1)*0.33);
-  if(cont<=0.02)return -40-20*(1-cont);
+  if(cont<=0.02)return -360-40*dlSS(0.02,0,cont);/* biển khơi: sâu ~18–20 m (20 đơn vị = 1 m), đủ chỗ cho thuyền lớn */
   /* nền: đồng bằng nhấp nhô + đồi */
   const cl=dlClim(x,z),wB=cl[0],wN=cl[1],wS=cl[2],wT=cl[3];
   let h=14+dlFbm(x/2600,z/2600,4,s+11)*26*(1-0.5*wS)+dlFbm(x/700+5,z/700+9,3,s+23)*10*(1-0.45*wS)+dlFbm(x/170,z/170,2,s+31)*2.5;
@@ -22631,9 +22631,9 @@ function dlBase(x,z){const s=DL.seed,R=DL.R;
   const rv=Math.abs(dlFbm(x/5200+40,z/5200+60,3,s+71)),wd=0.012+0.01*dlFbm(x/1500,z/1500,2,s+73),rk=1-dlSS(wd,wd*3.2,rv),high=1-dlSS(260,520,h);
   if(rk>0&&high>0){const bed=-7-3*dlN(x/300,z/300,s+79),val=Math.min(h,26);h=h*(1-rk*high)+((rk>0.6?bed:val*(1-rk)+bed*rk))*rk*high;}
   /* hồ: vài vùng trũng lớn ở đồng bằng */
-  const lk=dlFbm(x/3100-9,z/3100+33,3,s+83);if(lk<-0.36&&h<60){const k=dlSS(-0.36,-0.5,lk);h=h*(1-k)+(-9)*k;}
+  const lk=dlFbm(x/3100-9,z/3100+33,3,s+83);if(lk<-0.36&&h<60){const k=dlSS(-0.36,-0.5,lk);h=h*(1-k)+(-9)*k;/* mép hồ nông lội được, vào giữa hồ lớn sâu dần tới ~8 m; bờ hồ giữ nguyên chỗ cũ (chỉ khoét thêm phần đã ngập) */if(h<0)h-=150*dlSS(-0.44,-0.62,lk)*dlSS(-1,-8,h);}
   /* ra tới mép lục địa thì dốc xuống biển, có bãi */
-  if(cont<0.3){const k=dlSS(0.3,0.02,cont);h=h*(1-k)+(-30)*k;}
+  if(cont<0.3){const k=dlSS(0.3,0.02,cont);h=h*(1-k)+(-30)*k;/* sát bờ là bãi nông, ra xa thềm biển dốc dần xuống biển khơi sâu; bờ biển giữ nguyên chỗ cũ (chỉ khoét thêm phần đã ngập) */if(h<0)h-=330*dlSS(0.25,0.02,cont)*dlSS(-2,-28,h);}
   return h;}
 /* ---------- mảnh ---------- */
 function dlTile(tx,tz){const key=tx+','+tz;let t=DL.tiles.get(key);if(t){t.u=++DL.tick;return t;}const N=DL.TN+1,H=new Float32Array(N*N),x0=tx*DL.TS,z0=tz*DL.TS,hs=DL.HS;let lo=1e9,hi=-1e9,wet=0;

@@ -32,7 +32,7 @@ function dlZoneAt(x,z){const c=dlClim(x,z);let bi=-1,bv=0.5;for(let i=0;i<5;i++)
 function dlBase(x,z){const s=DL.seed,R=DL.R;
   /* lục địa: lớn dần từ tâm, mép vỡ thành vịnh, bán đảo, đảo ven bờ */
   const r=Math.hypot(x,z)/R,cont=1-dlSS(0.62,1.0,r+dlFbm(x/9000+3,z/9000-7,4,s+1)*0.33);
-  if(cont<=0.02)return -40-20*(1-cont);
+  if(cont<=0.02)return -360-40*dlSS(0.02,0,cont);/* biển khơi: sâu ~18–20 m (20 đơn vị = 1 m), đủ chỗ cho thuyền lớn */
   /* nền: đồng bằng nhấp nhô + đồi */
   const cl=dlClim(x,z),wB=cl[0],wN=cl[1],wS=cl[2],wT=cl[3];
   let h=14+dlFbm(x/2600,z/2600,4,s+11)*26*(1-0.5*wS)+dlFbm(x/700+5,z/700+9,3,s+23)*10*(1-0.45*wS)+dlFbm(x/170,z/170,2,s+31)*2.5;
@@ -48,9 +48,9 @@ function dlBase(x,z){const s=DL.seed,R=DL.R;
   const rv=Math.abs(dlFbm(x/5200+40,z/5200+60,3,s+71)),wd=0.012+0.01*dlFbm(x/1500,z/1500,2,s+73),rk=1-dlSS(wd,wd*3.2,rv),high=1-dlSS(260,520,h);
   if(rk>0&&high>0){const bed=-7-3*dlN(x/300,z/300,s+79),val=Math.min(h,26);h=h*(1-rk*high)+((rk>0.6?bed:val*(1-rk)+bed*rk))*rk*high;}
   /* hồ: vài vùng trũng lớn ở đồng bằng */
-  const lk=dlFbm(x/3100-9,z/3100+33,3,s+83);if(lk<-0.36&&h<60){const k=dlSS(-0.36,-0.5,lk);h=h*(1-k)+(-9)*k;}
+  const lk=dlFbm(x/3100-9,z/3100+33,3,s+83);if(lk<-0.36&&h<60){const k=dlSS(-0.36,-0.5,lk);h=h*(1-k)+(-9)*k;/* mép hồ nông lội được, vào giữa hồ lớn sâu dần tới ~8 m; bờ hồ giữ nguyên chỗ cũ (chỉ khoét thêm phần đã ngập) */if(h<0)h-=150*dlSS(-0.44,-0.62,lk)*dlSS(-1,-8,h);}
   /* ra tới mép lục địa thì dốc xuống biển, có bãi */
-  if(cont<0.3){const k=dlSS(0.3,0.02,cont);h=h*(1-k)+(-30)*k;}
+  if(cont<0.3){const k=dlSS(0.3,0.02,cont);h=h*(1-k)+(-30)*k;/* sát bờ là bãi nông, ra xa thềm biển dốc dần xuống biển khơi sâu; bờ biển giữ nguyên chỗ cũ (chỉ khoét thêm phần đã ngập) */if(h<0)h-=330*dlSS(0.25,0.02,cont)*dlSS(-2,-28,h);}
   return h;}
 /* ---------- mảnh ---------- */
 function dlTile(tx,tz){const key=tx+','+tz;let t=DL.tiles.get(key);if(t){t.u=++DL.tick;return t;}const N=DL.TN+1,H=new Float32Array(N*N),x0=tx*DL.TS,z0=tz*DL.TS,hs=DL.HS;let lo=1e9,hi=-1e9,wet=0;
